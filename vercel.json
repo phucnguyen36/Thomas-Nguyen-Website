@@ -6,7 +6,15 @@
       "destination": "/api/preview-fallback?slug=:slug*"
     },
     {
-      "source": "/((?!previews/|api/).*)",
+      "source": "/offer",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/preview-reviews",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/((?!previews|api).*)",
       "destination": "/index.html"
     }
   ]
