@@ -1,10 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Calendar as CalendarIcon, 
-  Clock, 
-  Video, 
-  ArrowUpRight, 
-  CheckCircle2, 
+import {
+  Clock,
+  Video,
+  ArrowUpRight,
   ShieldCheck,
   Maximize2
 } from 'lucide-react';
@@ -15,13 +13,18 @@ interface BookingCalendarProps {
 
 export default function BookingCalendar({ className = '' }: BookingCalendarProps) {
   const [isLoading, setIsLoading] = useState(true);
-  const calendlyUrl = "https://calendly.com/thomasvisualeditor/30min?embed_domain=thomasnguyen.online&embed_type=Inline&hide_event_type_details=1&hide_gdpr_banner=1";
-  const directCalendlyLink = "https://calendly.com/thomasvisualeditor/30min";
+  const calendlyUrl =
+    'https://calendly.com/thomasvisualeditor/30min?embed_domain=thomasnguyen.online&embed_type=Inline&hide_event_type_details=1&hide_gdpr_banner=1';
+  const directCalendlyLink = 'https://calendly.com/thomasvisualeditor/30min';
 
   useEffect(() => {
-    // Listen for Calendly event scheduled
     const handleMessage = (e: MessageEvent) => {
-      if (e.data && e.data.event && typeof e.data.event === 'string' && e.data.event.indexOf('calendly') !== -1) {
+      if (
+        e.data &&
+        e.data.event &&
+        typeof e.data.event === 'string' &&
+        e.data.event.indexOf('calendly') !== -1
+      ) {
         setIsLoading(false);
       }
     };
@@ -36,7 +39,6 @@ export default function BookingCalendar({ className = '' }: BookingCalendarProps
   }, []);
 
   const openCalendlyPopup = () => {
-    // If Calendly script loaded, open popup, else open new tab
     if (typeof (window as any).Calendly !== 'undefined') {
       (window as any).Calendly.initPopupWidget({ url: directCalendlyLink });
     } else {
@@ -45,58 +47,70 @@ export default function BookingCalendar({ className = '' }: BookingCalendarProps
   };
 
   return (
-    <div className={`w-full max-w-4xl mx-auto bg-[#0c0d12] border border-white/[0.08] rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.6)] ${className}`}>
-      
-      {/* 1. HOST & CALL DETAILS HEADER (100% SWISS MONOCHROME CLEAN) */}
-      <div className="p-4 sm:p-5 border-b border-white/[0.08] bg-[#0c0d12] flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div
+      className={`w-full max-w-4xl mx-auto bg-white border border-[#e7e5e4] rounded-[16px] overflow-hidden ${className}`}
+    >
+      {/* 1. Host & Call Details Header */}
+      <div className="p-4 sm:p-5 border-b border-[#e7e5e4] bg-[#fafaf9] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <div className="relative shrink-0">
-            <img 
-              src="/thomas_portrait.jpg" 
-              alt="Thomas Nguyen" 
-              className="w-12 h-12 rounded-full object-cover border border-white/10"
+            <img
+              src="/thomas_portrait.jpg"
+              alt="Thomas Nguyen"
+              className="w-11 h-11 rounded-full object-cover grayscale contrast-110"
             />
-            <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-[#0c0d12]" title="Available for onboarding" />
+            <span
+              className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-600 ring-2 ring-[#fafaf9]"
+              title="Available for onboarding"
+            />
           </div>
           <div className="space-y-0.5 text-left">
-            <div className="flex items-center gap-2">
-              <span className="text-sm sm:text-base font-semibold text-white tracking-tight">Thomas Nguyen</span>
-              <span className="text-xs text-[#8e909a]">· Visual Retention Strategist</span>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <span className="text-sm sm:text-base font-medium text-[#1c1917] tracking-tight">
+                Thomas Nguyen
+              </span>
+              <span className="text-xs text-[#57534e]">· Visual Retention Strategist</span>
             </div>
-            <p className="text-xs text-[#8e909a]">
+            <p className="text-xs text-[#57534e]">
               15-Minute Channel Strategy Call · 1-on-1 via Google Meet
             </p>
           </div>
         </div>
 
-        {/* Quick meta indicators */}
-        <div className="flex items-center gap-2 text-xs text-[#8e909a]">
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/[0.03] border border-white/[0.08] text-neutral-300">
-            <Clock size={12} className="text-[#8e909a]" />
+        {/* Quick Meta Indicators */}
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#57534e]">
+          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] bg-[#f4f3f2] text-[#1c1917] font-medium">
+            <Clock size={12} className="text-[#57534e]" />
             <span>15 Mins</span>
           </div>
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/[0.03] border border-white/[0.08] text-neutral-300">
-            <Video size={12} className="text-[#8e909a]" />
+          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] bg-[#f4f3f2] text-[#1c1917] font-medium">
+            <Video size={12} className="text-[#57534e]" />
             <span>Google Meet</span>
           </div>
           <button
             onClick={openCalendlyPopup}
             type="button"
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-white/10 bg-white/[0.03] hover:bg-white/[0.08] text-neutral-300 hover:text-white transition-colors cursor-pointer text-xs"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] bg-[#f4f3f2] hover:bg-[#e7e5e4] active:scale-[0.98] text-[#1c1917] font-medium transition-all cursor-pointer text-xs"
             title="Expand into full-screen modal"
           >
-            <Maximize2 size={11} className="text-[#8e909a]" />
+            <Maximize2 size={11} className="text-[#57534e]" />
             <span>Popup</span>
           </button>
         </div>
       </div>
 
-      {/* 2. REAL CALENDLY LIVE BOOKING SCHEDULER */}
+      {/* 2. Real Calendly Live Booking Scheduler */}
       <div className="relative bg-white min-h-[660px] sm:min-h-[700px] w-full">
         {isLoading && (
-          <div className="absolute inset-0 bg-[#0c0d12] z-10 flex flex-col items-center justify-center gap-3 text-white">
-            <div className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin" />
-            <span className="text-xs text-[#8e909a]">Connecting to live calendar availability...</span>
+          <div
+            className="absolute inset-0 bg-[#fafaf9] z-10 flex flex-col items-center justify-center gap-3 text-[#1c1917]"
+            role="status"
+            aria-live="polite"
+          >
+            <div className="w-7 h-7 border-2 border-[#e7e5e4] border-t-[#1c1917] rounded-full animate-spin" />
+            <span className="text-xs font-medium text-[#57534e]">
+              Connecting to live calendar availability...
+            </span>
           </div>
         )}
         <iframe
@@ -107,23 +121,22 @@ export default function BookingCalendar({ className = '' }: BookingCalendarProps
         />
       </div>
 
-      {/* 3. FOOTER TRUST & DIRECT LINK BAR */}
-      <div className="px-5 py-3 bg-[#0c0d12] border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-[#8e909a]">
+      {/* 3. Footer Trust & Direct Link Bar */}
+      <div className="px-5 py-3.5 bg-[#fafaf9] border-t border-[#e7e5e4] flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-[#57534e]">
         <div className="flex items-center gap-2">
-          <ShieldCheck size={13} className="text-[#8e909a] shrink-0" />
+          <ShieldCheck size={14} className="text-[#1c1917] shrink-0" />
           <span>100% Free Consultation · Real-time Calendar Sync · Instant Google Meet invite</span>
         </div>
         <a
           href={directCalendlyLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-neutral-300 hover:text-white transition-colors font-medium shrink-0"
+          className="inline-flex items-center gap-1 text-[#1c1917] hover:underline transition-colors font-medium shrink-0"
         >
           <span>Open in Calendly Tab</span>
-          <ArrowUpRight size={12} className="text-[#8e909a]" />
+          <ArrowUpRight size={13} className="text-[#57534e]" />
         </a>
       </div>
-
     </div>
   );
 }

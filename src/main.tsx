@@ -1,5 +1,6 @@
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { MotionConfig } from 'motion/react';
 import App from './App.tsx';
 import OfferPage from './OfferPage.tsx';
 import ReviewPreview from './ReviewPreview.tsx';
@@ -33,7 +34,9 @@ function RootRouter() {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <RootRouter />
-    <Analytics />
+    <MotionConfig reducedMotion="never">
+      <RootRouter />
+      <Analytics />
+    </MotionConfig>
   </StrictMode>,
 );

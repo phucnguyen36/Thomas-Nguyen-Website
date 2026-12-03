@@ -1,126 +1,158 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
-@theme {
-  --color-canvas: #0b0c10;
-  --color-card: #12141a;
-  --color-card-border: rgba(255, 255, 255, 0.08);
-  --color-accent: #1591DC;
-  --color-accent-hover: #0f7bbd;
-  --color-text-primary: #ededf3;
-  --color-text-muted: #9496a1;
-  --font-haas: "Neue Haas Grotesk Display Pro", "Neue Haas Grotesk", "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif-italic: 'Instrument Serif', Georgia, serif;
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: url('/fonts/ppneuemontreal-thin.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: url('/fonts/ppneuemontreal-book.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: url('/fonts/ppneuemontreal-medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PP Neue Montreal';
+  src: url('/fonts/ppneuemontreal-bold.otf') format('opentype');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
 }
 
 :root {
-  font-family: "Neue Haas Grotesk Display Pro", "Neue Haas Grotesk", "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  color-scheme: dark;
+  --font-primary: 'PP Neue Montreal', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Trakyo-Inspired Type Scale */
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 32px;
+  --font-size-2xl: 52px;
+
+  /* Pure White + Warm Stone Color System (WCAG 2.2 AA Compliant) */
+  --color-canvas: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-muted: #fafaf9;
+  --color-surface-strong: #f4f3f2;
+  --color-surface-inverse: #000000;
+  --color-surface-inverse-hover: #1c1917;
+  --color-text-primary: #1c1917;
+  --color-text-secondary: #57534e;
+  --color-text-muted: #78716c;
+  --color-text-inverse: #ffffff;
+  --color-border-muted: #e7e5e4;
+  --color-border-strong: #d6d3d1;
+  --color-status-available: #16a34a;
+  --color-accent: #1591DC;
+  --color-accent-hover: #0f7bbd;
+
+  /* Architectural Radius Tokens */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 5px;
+  --radius-lg: 6px;
+  --radius-xl: 7.5px;
+  --radius-2xl: 11.5px;
+  --radius-card: 14px;
+
+  /* Elevation & Shadow Tokens */
+  --shadow-1: 0px 1px 3px 0px rgba(0, 0, 0, 0.1), 0px 1px 2px -1px rgba(0, 0, 0, 0.1);
+  --shadow-2: 0px 1px 2px 0px rgba(28, 25, 23, 0.06);
+  --shadow-hover: 0px 10px 24px -6px rgba(28, 25, 23, 0.08), 0px 2px 6px -1px rgba(28, 25, 23, 0.04);
+
+  font-family: var(--font-primary);
+  color-scheme: light;
 }
 
-/* Swiss typography with balanced moderate weight & tight architectural tracking */
-html, body, *, ::before, ::after, button, input, select, textarea, h1, h2, h3, h4, h5, h6, p, span, div, a, li, th, td, code, kbd {
-  font-family: "Neue Haas Grotesk Display Pro", "Neue Haas Grotesk", "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif !important;
-  letter-spacing: -0.025em;
+@theme {
+  --color-canvas: #ffffff;
+  --color-surface-muted: #fafaf9;
+  --color-surface-strong: #f4f3f2;
+  --color-border-muted: #e7e5e4;
+  --color-text-primary: #1c1917;
+  --color-text-secondary: #57534e;
+  --color-text-muted: #78716c;
+  --font-sans: 'PP Neue Montreal', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html,
+body,
+*,
+::before,
+::after,
+button,
+input,
+select,
+textarea,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+div,
+a,
+li,
+th,
+td,
+code,
+kbd {
+  font-family: var(--font-primary);
+  letter-spacing: -0.015em;
+}
+
+h1,
+h2,
+.display-heading {
+  letter-spacing: -0.03em;
 }
 
 body {
-  background-color: #0b0c10;
-  color: #ededf3;
+  background-color: var(--color-canvas);
+  color: var(--color-text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
-/* Punchy bold italic serif accent */
-.font-serif-italic {
-  font-family: 'Instrument Serif', Georgia, serif !important;
-  font-style: italic;
-  font-weight: 600 !important;
-  letter-spacing: -0.01em !important;
-  text-shadow: 0 0 16px rgba(21, 145, 220, 0.25);
-}
-
-/* Kuldeep Framer Clean Card Surface */
-.kuldeep-card {
-  background: #12141a;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 16px;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.kuldeep-card:hover {
-  border-color: rgba(21, 145, 220, 0.4);
-  transform: translateY(-2px);
-}
-
-/* Kuldeep Badge Pill */
-.kuldeep-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 13px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  font-size: 11px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #c3c3cc;
-}
-
-/* Primary Button with brand color #1591DC */
-.btn-primary-kuldeep {
-  background: #1591DC;
-  color: #ffffff;
-  border-radius: 9999px;
-  font-weight: 600;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 20px rgba(21, 145, 220, 0.35);
-}
-
-.btn-primary-kuldeep:hover {
-  background: #0f7bbd;
-  box-shadow: 0 6px 28px rgba(21, 145, 220, 0.5);
-  transform: translateY(-1px);
-}
-
-/* Secondary Ghost Button */
-.btn-secondary-kuldeep {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #ededf3;
-  border-radius: 9999px;
-  font-weight: 500;
-  transition: all 0.2s ease;
-}
-
-.btn-secondary-kuldeep:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
-/* Horizontal Scrollable Carousel Styling */
-.video-slider-container {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: 12px;
-  scrollbar-width: thin;
-}
-
-.video-slider-item {
-  flex: 0 0 260px;
-  scroll-snap-align: start;
-}
-
-@media (min-width: 768px) {
-  .video-slider-item {
-    flex: 0 0 280px;
+@layer base {
+  /* WCAG 2.2 AA Focus-Visible Ring */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 2px;
   }
+}
+
+/* Light Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-surface-muted);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -129,32 +161,6 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
-
-/* Tactile Film Grain Noise Layer */
-.noise-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 50;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 500 500' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-}
-
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
-::-webkit-scrollbar-track {
-  background: #0b0c10;
-}
-::-webkit-scrollbar-thumb {
-  background: #222530;
-  border-radius: 4px;
 }
 
 /* Infinite Horizontal Marquee Keyframes */
@@ -171,13 +177,15 @@ body {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 35s linear infinite;
+  will-change: transform;
+  animation: marquee 32s linear infinite;
 }
 
 .animate-marquee-reverse {
   display: flex;
   width: max-content;
-  animation: marquee-reverse 35s linear infinite;
+  will-change: transform;
+  animation: marquee-reverse 38s linear infinite;
 }
 
 .animate-marquee:hover,
@@ -185,14 +193,14 @@ body {
   animation-play-state: paused;
 }
 
-/* Art-celerator Style Dual-Row Video Gallery Marquee (Confined within container bounds) */
+/* Dual-Row Video Gallery Marquee */
 .gx-marquee {
   position: relative;
   z-index: 2;
   width: 100%;
   max-width: 100%;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   --gx-fade: clamp(20px, 3.5vw, 48px);
   -webkit-mask-image: linear-gradient(
     90deg,
@@ -208,19 +216,19 @@ body {
     rgba(0, 0, 0, 1) calc(100% - var(--gx-fade)),
     rgba(0, 0, 0, 0) 100%
   );
-  padding-block: clamp(8px, 1.5vw, 18px);
+  padding-block: clamp(8px, 1.5vw, 16px);
 }
 
 .gx-rows {
   display: flex;
   flex-direction: column;
-  gap: clamp(12px, 1.5vw, 20px);
+  gap: clamp(12px, 1.5vw, 18px);
 }
 
 .gx-track-left {
   display: flex;
   align-items: center;
-  gap: clamp(12px, 1.5vw, 20px);
+  gap: clamp(12px, 1.5vw, 18px);
   width: max-content;
   will-change: transform;
   animation: marquee 80s linear infinite;
@@ -229,14 +237,74 @@ body {
 .gx-track-right {
   display: flex;
   align-items: center;
-  gap: clamp(12px, 1.5vw, 20px);
+  gap: clamp(12px, 1.5vw, 18px);
   width: max-content;
   will-change: transform;
   animation: marquee-reverse 85s linear infinite;
 }
 
 .gx-track-left:hover,
-.gx-track-right:hover {
+.gx-track-right:hover,
+.gx-track-left:focus-within,
+.gx-track-right:focus-within {
   animation-play-state: paused;
 }
 
+/* Trakyo-Style Progressive Reveal Motion */
+.reveal-block {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 12px), 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+.reveal-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--word-delay, 0ms),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--word-delay, 0ms);
+}
+
+.is-visible .reveal-word {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Subtle Architectural Vertical-Bar Flank Textures */
+.trakyo-bars-light {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(28, 25, 23, 0.045) 0px,
+    rgba(28, 25, 23, 0.045) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+  -webkit-mask-image:
+    radial-gradient(ellipse 36% 78% at 0% 25%, rgba(0, 0, 0, 0.9) 0%, transparent 100%),
+    radial-gradient(ellipse 36% 78% at 100% 25%, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+  mask-image:
+    radial-gradient(ellipse 36% 78% at 0% 25%, rgba(0, 0, 0, 0.9) 0%, transparent 100%),
+    radial-gradient(ellipse 36% 78% at 100% 25%, rgba(0, 0, 0, 0.9) 0%, transparent 100%);
+}
+
+.trakyo-bars-dark {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.08) 0px,
+    rgba(255, 255, 255, 0.08) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+  -webkit-mask-image: radial-gradient(ellipse 55% 95% at 88% 50%, rgba(0, 0, 0, 1) 0%, transparent 100%);
+  mask-image: radial-gradient(ellipse 55% 95% at 88% 50%, rgba(0, 0, 0, 1) 0%, transparent 100%);
+}
