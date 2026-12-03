@@ -7,15 +7,15 @@
     },
     {
       "source": "/offer",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/preview-reviews",
-      "destination": "/index.html"
+      "destination": "/"
     },
     {
       "source": "/((?!previews|api).*)",
-      "destination": "/index.html"
+      "destination": "/"
     }
   ]
 }
