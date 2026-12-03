@@ -240,13 +240,23 @@ export default function OfferPage() {
               </div>
             </Reveal>
 
-            <h1 className="text-[38px] sm:text-[48px] lg:text-[56px] font-semibold tracking-[-0.03em] text-[#1c1917] leading-[1.08] max-w-3xl mx-auto [text-wrap:balance]">
-              <RevealWords
-                text="Turn 45 minutes a week into 16 client-ready videos."
-                immediate
-                baseDelay={60}
-                stepDelay={30}
-              />
+            <h1 className="text-[32px] sm:text-[46px] lg:text-[56px] font-semibold tracking-[-0.03em] text-[#1c1917] leading-[1.08] max-w-4xl mx-auto">
+              <span className="block">
+                <RevealWords
+                  text="Turn 45 minutes a week"
+                  immediate
+                  baseDelay={60}
+                  stepDelay={30}
+                />
+              </span>
+              <span className="block">
+                <RevealWords
+                  text="into 16 client-ready videos."
+                  immediate
+                  baseDelay={210}
+                  stepDelay={30}
+                />
+              </span>
             </h1>
 
             <Reveal immediate delay={210} y={10}>

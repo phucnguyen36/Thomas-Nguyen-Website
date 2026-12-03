@@ -927,17 +927,27 @@ export default function App() {
           <div className="trakyo-bars-light absolute inset-x-0 top-0 h-[260px] pointer-events-none" aria-hidden="true" />
 
           <div className="relative max-w-[1160px] mx-auto px-4 sm:px-6 text-center space-y-6">
-            <h1 className="text-[38px] sm:text-[48px] lg:text-[56px] font-semibold tracking-[-0.03em] text-[#1c1917] leading-[1.08] max-w-3xl mx-auto [text-wrap:balance]">
-              <RevealWords
-                text="Film 45 minutes a week. We turn it into clients."
-                immediate
-                baseDelay={60}
-                stepDelay={30}
-              />
+            <h1 className="text-[32px] sm:text-[46px] lg:text-[56px] font-semibold tracking-[-0.03em] text-[#1c1917] leading-[1.08] max-w-4xl mx-auto">
+              <span className="block">
+                <RevealWords
+                  text="Film 45 minutes a week."
+                  immediate
+                  baseDelay={60}
+                  stepDelay={30}
+                />
+              </span>
+              <span className="block">
+                <RevealWords
+                  text="We turn it into clients."
+                  immediate
+                  baseDelay={210}
+                  stepDelay={30}
+                />
+              </span>
             </h1>
 
-            <Reveal immediate delay={220} y={10}>
-              <p className="text-[16px] sm:text-[18px] text-[#78716c] leading-[1.55] max-w-2xl mx-auto font-normal [text-wrap:balance]">
+            <Reveal immediate delay={260} y={10}>
+              <p className="text-[15px] sm:text-[17px] text-[#78716c] leading-[1.55] max-w-3xl mx-auto font-normal">
                 Done-for-you YouTube and short-form video editing for founders and coaches. 4 episodes, 12 Reels, and 4 thumbnails every month, delivered in 48 hours.
               </p>
             </Reveal>
@@ -1138,7 +1148,7 @@ export default function App() {
                       <input
                         id="project-search"
                         type="text"
-                        placeholder="Filter by client or style..."
+                        placeholder="Filter by style or format..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className="bg-transparent border-none outline-none focus-visible:outline-none text-xs text-[#1c1917] placeholder:text-[#78716c] w-full"
@@ -1231,17 +1241,6 @@ export default function App() {
                           >
                             <Play size={15} fill="currentColor" className="ml-0.5" />
                           </span>
-
-                          <div className="absolute inset-x-0 bottom-0 z-10 p-3.5 text-left bg-gradient-to-t from-black/90 via-black/55 to-transparent opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-200 pointer-events-none">
-                            <div className="text-white font-medium text-xs sm:text-sm leading-snug truncate">
-                              {video.title}
-                            </div>
-                            <div className="flex items-center gap-1.5 mt-1 text-[10px] uppercase tracking-[0.12em] text-neutral-300 font-medium truncate">
-                              <span>{video.author}</span>
-                              <span className="text-white/40">/</span>
-                              <span className="text-white">{video.metric}</span>
-                            </div>
-                          </div>
                         </button>
                       ))}
                     </div>
@@ -1272,17 +1271,6 @@ export default function App() {
                           >
                             <Play size={15} fill="currentColor" className="ml-0.5" />
                           </span>
-
-                          <div className="absolute inset-x-0 bottom-0 z-10 p-3.5 text-left bg-gradient-to-t from-black/90 via-black/55 to-transparent opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-200 pointer-events-none">
-                            <div className="text-white font-medium text-xs sm:text-sm leading-snug truncate">
-                              {video.title}
-                            </div>
-                            <div className="flex items-center gap-1.5 mt-1 text-[10px] uppercase tracking-[0.12em] text-neutral-300 font-medium truncate">
-                              <span>{video.author}</span>
-                              <span className="text-white/40">/</span>
-                              <span className="text-white">{video.metric}</span>
-                            </div>
-                          </div>
                         </button>
                       ))}
                     </div>
@@ -1357,14 +1345,6 @@ export default function App() {
                                   <Play size={16} fill="currentColor" className="ml-0.5" />
                                 </span>
                               </button>
-                              <div className="pt-2.5 space-y-0.5">
-                                <div className="text-[13.5px] sm:text-sm font-medium text-[#1c1917] leading-snug truncate">
-                                  {video.title}
-                                </div>
-                                <div className="text-xs text-[#57534e] truncate">
-                                  {video.author} · {video.metric}
-                                </div>
-                              </div>
                             </motion.div>
                           ))}
                         </div>
@@ -1437,14 +1417,6 @@ export default function App() {
                                     <Play size={17} fill="currentColor" className="ml-0.5" />
                                   </span>
                                 </button>
-                                <div className="pt-2.5 space-y-0.5">
-                                  <div className="text-sm font-medium text-[#1c1917] leading-snug truncate">
-                                    {video.title}
-                                  </div>
-                                  <div className="text-xs text-[#57534e] truncate">
-                                    {video.author} · {video.metric}
-                                  </div>
-                                </div>
                               </motion.div>
                             ))}
                           </div>
@@ -1502,14 +1474,6 @@ export default function App() {
                               <Play size={16} fill="currentColor" className="ml-0.5" />
                             </span>
                           </button>
-                          <div className="pt-2.5 space-y-0.5">
-                            <div className="text-[13.5px] sm:text-sm font-medium text-[#1c1917] leading-snug truncate">
-                              {video.title}
-                            </div>
-                            <div className="text-xs text-[#57534e] truncate">
-                              {video.author} · {video.metric}
-                            </div>
-                          </div>
                         </motion.div>
                       ))}
                     </div>
@@ -2339,21 +2303,16 @@ export default function App() {
             }}
             className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-black/92 backdrop-blur-sm p-3 sm:p-6 gap-3"
           >
-            {/* Top Bar: Counter + Title + Book Call CTA + Close */}
+            {/* Top Bar: Counter + Format Pill + Book Call CTA + Close */}
             <div className="w-full max-w-5xl flex items-center justify-between gap-3 text-white pt-1">
               <div className="flex items-center gap-2.5 min-w-0 text-left">
                 <span className="px-2 py-0.5 rounded-[4px] bg-white/15 font-mono text-[11px] shrink-0">
                   {String((lightboxIndex >= 0 ? lightboxIndex : 0) + 1).padStart(2, '0')} /{' '}
                   {String(lightboxPool.length).padStart(2, '0')}
                 </span>
-                <div className="min-w-0">
-                  <div className="text-xs sm:text-sm font-medium text-white truncate">
-                    {lightboxVideo.title}
-                  </div>
-                  <div className="text-[11px] text-neutral-300 truncate">
-                    {lightboxVideo.author} · {lightboxVideo.metric}
-                  </div>
-                </div>
+                <span className="px-2 py-0.5 rounded-[4px] bg-white/10 font-mono text-[11px] text-neutral-300 shrink-0">
+                  {lightboxVideo.aspect}
+                </span>
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
