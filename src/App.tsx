@@ -220,6 +220,62 @@ export default function App() {
       avatar: '/clients/vlady.jpg'
     },
     {
+      id: 'wide-03',
+      vimeoId: '1252321656',
+      aspect: '16:9',
+      formatLabel: 'Brand Motion 16:9',
+      tag: '05 · Brand Motion 16:9',
+      title: 'Brand Motion & Visual Hook',
+      author: 'Checkmate',
+      authorRole: 'Consumer Brand',
+      company: 'CHECKMATE',
+      metric: '16:9 Motion Edit',
+      thumbnail: '/thumbnails/1252321656.jpg',
+      avatar: '/thomas_portrait.jpg'
+    },
+    {
+      id: 'wide-04',
+      vimeoId: '1252321419',
+      aspect: '16:9',
+      formatLabel: 'YouTube Long-Form 16:9',
+      tag: '06 · YouTube Intro 16:9',
+      title: 'YouTube Long-Form Intro & Retention Hook',
+      author: 'Long-Form Showcase',
+      authorRole: 'YouTube Retention Edit',
+      company: 'THOMAS NGUYEN STUDIO',
+      metric: '16:9 Narrative Intro',
+      thumbnail: '/thumbnails/1252321419.jpg',
+      avatar: '/thomas_portrait.jpg'
+    },
+    {
+      id: 'wide-05',
+      vimeoId: '1252321395',
+      aspect: '16:9',
+      formatLabel: 'Commercial Motion 16:9',
+      tag: '07 · Commercial 16:9',
+      title: 'Commercial Motion Sequence',
+      author: 'Checkmate',
+      authorRole: 'Consumer Brand',
+      company: 'CHECKMATE',
+      metric: '16:9 Commercial Cut',
+      thumbnail: '/thumbnails/1252321395.jpg',
+      avatar: '/thomas_portrait.jpg'
+    },
+    {
+      id: 'wide-06',
+      vimeoId: '1252322083',
+      aspect: '16:9',
+      formatLabel: 'Product Launch 16:9',
+      tag: '08 · Product Motion 16:9',
+      title: 'Product Launch & Motion Edit',
+      author: 'Revvy',
+      authorRole: 'Product Brand',
+      company: 'REVVY',
+      metric: '16:9 Product Showcase',
+      thumbnail: '/thumbnails/1252322083.jpg',
+      avatar: '/thomas_portrait.jpg'
+    },
+    {
       id: 'wide-01',
       vimeoId: '1234323889',
       aspect: '16:9',
@@ -333,23 +389,29 @@ export default function App() {
     }
   ];
 
+  const allVertical = showcaseVideos.filter((v) => v.aspect === '9:16');
+  const allHorizontal = showcaseVideos.filter((v) => v.aspect === '16:9');
   const row1List = [
-    showcaseVideos[0],
-    showcaseVideos[1],
-    showcaseVideos[2],
-    showcaseVideos[4],
-    showcaseVideos[10],
-    showcaseVideos[3]
-  ];
+    allVertical[0],
+    allHorizontal[0],
+    allVertical[2],
+    allVertical[4],
+    allHorizontal[2],
+    allVertical[6],
+    allHorizontal[4],
+    allVertical[8]
+  ].filter(Boolean);
 
   const row2List = [
-    showcaseVideos[5],
-    showcaseVideos[7],
-    showcaseVideos[6],
-    showcaseVideos[8],
-    showcaseVideos[11],
-    showcaseVideos[9]
-  ];
+    allVertical[1],
+    allHorizontal[1],
+    allVertical[3],
+    allVertical[5],
+    allHorizontal[3],
+    allVertical[7],
+    allHorizontal[5],
+    allVertical[9]
+  ].filter(Boolean);
 
   const row1Cycle = [...row1List, ...row1List];
   const row2Cycle = [...row2List, ...row2List];
