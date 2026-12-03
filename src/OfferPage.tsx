@@ -240,7 +240,7 @@ export default function OfferPage() {
               </div>
             </Reveal>
 
-            <h1 className="text-[32px] sm:text-[46px] lg:text-[56px] font-semibold tracking-[-0.03em] text-[#1c1917] leading-[1.08] max-w-4xl mx-auto">
+            <h1 className="text-[30px] sm:text-[42px] lg:text-[52px] font-semibold tracking-[-0.03em] text-[#1c1917] leading-[1.08] max-w-4xl mx-auto">
               <span className="block">
                 <RevealWords
                   text="Turn 45 minutes a week"
@@ -260,8 +260,13 @@ export default function OfferPage() {
             </h1>
 
             <Reveal immediate delay={210} y={10}>
-              <p className="text-[16px] sm:text-[18px] text-[#78716c] leading-[1.55] max-w-2xl mx-auto font-normal [text-wrap:balance]">
-                4 YouTube episodes, 12 vertical Reels, and 4 custom thumbnails delivered every month. Every first draft lands in 48 hours, or that video is free.
+              <p className="text-[14px] sm:text-[15px] text-[#78716c] leading-[1.6] max-w-2xl mx-auto font-normal">
+                <span className="sm:block">
+                  4 YouTube episodes, 12 vertical Reels, and 4 custom thumbnails delivered every month.
+                </span>{' '}
+                <span className="sm:block">
+                  Every first draft lands in 48 hours, or that video is free.
+                </span>
               </p>
             </Reveal>
 

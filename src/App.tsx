@@ -927,7 +927,7 @@ export default function App() {
           <div className="trakyo-bars-light absolute inset-x-0 top-0 h-[260px] pointer-events-none" aria-hidden="true" />
 
           <div className="relative max-w-[1160px] mx-auto px-4 sm:px-6 text-center space-y-6">
-            <h1 className="text-[32px] sm:text-[46px] lg:text-[56px] font-semibold tracking-[-0.03em] text-[#1c1917] leading-[1.08] max-w-4xl mx-auto">
+            <h1 className="text-[30px] sm:text-[42px] lg:text-[52px] font-semibold tracking-[-0.03em] text-[#1c1917] leading-[1.08] max-w-4xl mx-auto">
               <span className="block">
                 <RevealWords
                   text="Film 45 minutes a week."
@@ -947,8 +947,13 @@ export default function App() {
             </h1>
 
             <Reveal immediate delay={260} y={10}>
-              <p className="text-[15px] sm:text-[17px] text-[#78716c] leading-[1.55] max-w-3xl mx-auto font-normal">
-                Done-for-you YouTube and short-form video editing for founders and coaches. 4 episodes, 12 Reels, and 4 thumbnails every month, delivered in 48 hours.
+              <p className="text-[14px] sm:text-[15px] text-[#78716c] leading-[1.6] max-w-2xl mx-auto font-normal">
+                <span className="sm:block">
+                  Done-for-you YouTube and short-form video editing for founders and coaches.
+                </span>{' '}
+                <span className="sm:block">
+                  4 episodes, 12 Reels, and 4 thumbnails every month, delivered in 48 hours.
+                </span>
               </p>
             </Reveal>
 
