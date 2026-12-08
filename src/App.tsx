@@ -756,7 +756,7 @@ export default function App() {
       {/* Skip to Content Link (WCAG 2.2 AA) */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-black focus:text-white focus:rounded-[4px] focus:text-xs focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-black focus:text-white focus:rounded-[8px] focus:text-xs focus:font-medium"
       >
         Skip to main content
       </a>
@@ -806,7 +806,7 @@ export default function App() {
             <a
               href="/offer"
               onClick={handleOfferRedirect}
-              className="hidden sm:inline-flex px-3.5 py-2 bg-[#f4f3f2] hover:bg-[#e7e5e4] text-[#1c1917] text-xs font-medium rounded-[4px] transition-colors items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="hidden sm:inline-flex px-3.5 py-2 bg-[#f4f3f2] hover:bg-[#e7e5e4] text-[#1c1917] text-xs font-medium rounded-[8px] transition-colors items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
               <span>30-Day Offer</span>
               <ArrowUpRight size={12} className="text-[#57534e]" />
@@ -814,7 +814,7 @@ export default function App() {
             <button
               type="button"
               onClick={handleCalendlyRedirect}
-              className="px-4 h-10 sm:h-auto sm:py-2 bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.98] text-white text-xs font-medium rounded-[4px] transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="px-4 h-10 sm:h-auto sm:py-2 bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.98] text-white text-xs font-medium rounded-[8px] transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
               <span>Book Call</span>
               <ArrowRight size={13} />
@@ -825,7 +825,7 @@ export default function App() {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="lg:hidden w-10 h-10 rounded-[4px] bg-[#f4f3f2] hover:bg-[#e7e5e4] text-[#1c1917] flex items-center justify-center cursor-pointer"
+              className="lg:hidden w-10 h-10 rounded-[8px] bg-[#f4f3f2] hover:bg-[#e7e5e4] text-[#1c1917] flex items-center justify-center cursor-pointer"
             >
               {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
             </button>
@@ -848,35 +848,35 @@ export default function App() {
                 <a
                   href="#work"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="py-2.5 px-3 rounded-[4px] hover:bg-[#f4f3f2]"
+                  className="py-2.5 px-3 rounded-[8px] hover:bg-[#f4f3f2]"
                 >
                   Work
                 </a>
                 <a
                   href="#process"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="py-2.5 px-3 rounded-[4px] hover:bg-[#f4f3f2]"
+                  className="py-2.5 px-3 rounded-[8px] hover:bg-[#f4f3f2]"
                 >
                   How it works
                 </a>
                 <a
                   href="#pricing"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="py-2.5 px-3 rounded-[4px] hover:bg-[#f4f3f2]"
+                  className="py-2.5 px-3 rounded-[8px] hover:bg-[#f4f3f2]"
                 >
                   Deliverables
                 </a>
                 <a
                   href="#results"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="py-2.5 px-3 rounded-[4px] hover:bg-[#f4f3f2]"
+                  className="py-2.5 px-3 rounded-[8px] hover:bg-[#f4f3f2]"
                 >
                   Reviews
                 </a>
                 <a
                   href="/offer"
                   onClick={handleOfferRedirect}
-                  className="py-2.5 px-3 rounded-[4px] bg-[#f4f3f2] flex items-center justify-between"
+                  className="py-2.5 px-3 rounded-[8px] bg-[#f4f3f2] flex items-center justify-between"
                 >
                   <span>30-Day Offer</span>
                   <ArrowUpRight size={14} />
@@ -884,7 +884,7 @@ export default function App() {
                 <a
                   href="#faq"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="py-2.5 px-3 rounded-[4px] hover:bg-[#f4f3f2]"
+                  className="py-2.5 px-3 rounded-[8px] hover:bg-[#f4f3f2]"
                 >
                   FAQ
                 </a>
@@ -937,7 +937,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleCalendlyRedirect}
-                  className="w-full sm:w-auto px-6 py-3 bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.99] text-white text-sm font-medium rounded-[4px] inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="w-full sm:w-auto px-6 py-3 bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.99] text-white text-sm font-medium rounded-[8px] inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   <span>Book a 30-Min Strategy Call</span>
                   <ArrowRight size={14} />
@@ -945,7 +945,7 @@ export default function App() {
 
                 <a
                   href="#work"
-                  className="w-full sm:w-auto px-5 py-3 bg-[#f4f3f2] hover:bg-[#e7e5e4] text-sm font-medium text-[#1c1917] rounded-[4px] transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
+                  className="w-full sm:w-auto px-5 py-3 bg-[#f4f3f2] hover:bg-[#e7e5e4] text-sm font-medium text-[#1c1917] rounded-[8px] transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
                 >
                   <span>Watch Work Samples</span>
                   <span aria-hidden="true">↓</span>
@@ -1082,7 +1082,7 @@ export default function App() {
                 <div
                   role="tablist"
                   aria-label="Filter projects by format"
-                  className="inline-flex flex-wrap items-center p-1 rounded-[6px] bg-[#f4f3f2] self-start"
+                  className="inline-flex flex-wrap items-center p-1 rounded-[10px] bg-[#f4f3f2] self-start"
                 >
                   {[
                     { id: 'all' as const, label: `All (${showcaseVideos.length})` },
@@ -1100,7 +1100,7 @@ export default function App() {
                           setFormatFilter(tab.id);
                           setViewMode('grid');
                         }}
-                        className={`relative px-3.5 py-1.5 rounded-[4px] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                        className={`relative px-3.5 py-1.5 rounded-[6px] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                           isActive ? 'text-[#1c1917]' : 'text-[#57534e] hover:text-[#1c1917]'
                         }`}
                       >
@@ -1108,7 +1108,7 @@ export default function App() {
                           <motion.span
                             layoutId="work-format-pill"
                             transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                            className="absolute inset-0 bg-white rounded-[4px]"
+                            className="absolute inset-0 bg-white rounded-[6px]"
                           />
                         )}
                         <span className="relative z-10">{tab.label}</span>
@@ -1121,14 +1121,14 @@ export default function App() {
                 <div
                   role="tablist"
                   aria-label="Portfolio layout view"
-                  className="inline-flex items-center p-1 rounded-[6px] bg-[#f4f3f2] self-start sm:self-auto"
+                  className="inline-flex items-center p-1 rounded-[10px] bg-[#f4f3f2] self-start sm:self-auto"
                 >
                   <button
                     type="button"
                     role="tab"
                     aria-selected={viewMode === 'grid'}
                     onClick={() => setViewMode('grid')}
-                    className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap ${
+                    className={`px-3 py-1.5 rounded-[6px] text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap ${
                       viewMode === 'grid'
                         ? 'bg-white text-[#1c1917]'
                         : 'text-[#57534e] hover:text-[#1c1917]'
@@ -1142,7 +1142,7 @@ export default function App() {
                     role="tab"
                     aria-selected={viewMode === 'carousel'}
                     onClick={() => setViewMode('carousel')}
-                    className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`px-3 py-1.5 rounded-[6px] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                       viewMode === 'carousel'
                         ? 'bg-white text-[#1c1917]'
                         : 'text-[#57534e] hover:text-[#1c1917]'
@@ -1262,7 +1262,7 @@ export default function App() {
                                 />
                                 <span
                                   aria-hidden="true"
-                                  className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-[4px] bg-black/60 backdrop-blur-xs text-white text-[10px] font-mono"
+                                  className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-[6px] bg-black/60 backdrop-blur-xs text-white text-[10px] font-mono"
                                 >
                                   9:16
                                 </span>
@@ -1282,7 +1282,7 @@ export default function App() {
                             <button
                               type="button"
                               onClick={() => setShowAllVideos(!showAllVideos)}
-                              className="px-5 min-h-[40px] sm:min-h-0 py-2.5 bg-[#f4f3f2] hover:bg-[#e7e5e4] text-[#1c1917] text-xs font-medium rounded-[4px] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                              className="px-5 min-h-[40px] sm:min-h-0 py-2.5 bg-[#f4f3f2] hover:bg-[#e7e5e4] text-[#1c1917] text-xs font-medium rounded-[8px] inline-flex items-center gap-2 transition-colors cursor-pointer"
                             >
                               <span>
                                 {showAllVideos
@@ -1327,7 +1327,7 @@ export default function App() {
                                   />
                                   <span
                                     aria-hidden="true"
-                                    className="absolute top-3 left-3 px-2 py-0.5 rounded-[4px] bg-black/60 backdrop-blur-xs text-white text-[10px] font-mono"
+                                    className="absolute top-3 left-3 px-2 py-0.5 rounded-[6px] bg-black/60 backdrop-blur-xs text-white text-[10px] font-mono"
                                   >
                                     16:9
                                   </span>
@@ -1384,7 +1384,7 @@ export default function App() {
                             />
                             <span
                               aria-hidden="true"
-                              className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-[4px] bg-black/60 backdrop-blur-xs text-white text-[10px] font-mono"
+                              className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-[6px] bg-black/60 backdrop-blur-xs text-white text-[10px] font-mono"
                             >
                               {video.aspect}
                             </span>
@@ -1437,7 +1437,7 @@ export default function App() {
                             <span className="text-xs font-medium text-[#1c1917]">
                               {col.stageLabel}
                             </span>
-                            <span className="px-2 py-0.5 rounded-[4px] bg-[#f4f3f2] text-[11px] font-medium text-[#1c1917]">
+                            <span className="px-2 py-0.5 rounded-[6px] bg-[#f4f3f2] text-[11px] font-medium text-[#1c1917]">
                               {col.stageMeta}
                             </span>
                           </div>
@@ -1523,7 +1523,7 @@ export default function App() {
                             {item.title}
                           </h3>
                           {item.badge && (
-                            <span className="px-2 py-0.5 rounded-[4px] bg-[#1591DC]/12 text-[#0f7bbd] text-[10px] font-medium uppercase tracking-wider">
+                            <span className="px-2 py-0.5 rounded-[6px] bg-[#1591DC]/12 text-[#0f7bbd] text-[10px] font-medium uppercase tracking-wider">
                               {item.badge}
                             </span>
                           )}
@@ -1537,7 +1537,7 @@ export default function App() {
                         {item.specs.map((spec) => (
                           <span
                             key={spec}
-                            className="px-2.5 py-1 rounded-[4px] bg-[#f4f3f2] text-[11px] font-medium text-[#1c1917] whitespace-nowrap"
+                            className="px-2.5 py-1 rounded-[6px] bg-[#f4f3f2] text-[11px] font-medium text-[#1c1917] whitespace-nowrap"
                           >
                             {spec}
                           </span>
@@ -1607,7 +1607,7 @@ export default function App() {
                   <a
                     href="/offer"
                     onClick={handleOfferRedirect}
-                    className="w-full sm:w-auto shrink-0 px-5 py-3 rounded-[4px] bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.99] text-white text-xs sm:text-sm font-medium transition-all inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap group"
+                    className="w-full sm:w-auto shrink-0 px-5 py-3 rounded-[8px] bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.99] text-white text-xs sm:text-sm font-medium transition-all inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap group"
                   >
                     <span>See Full Breakdown</span>
                     <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
@@ -1640,7 +1640,7 @@ export default function App() {
                       onClick={() => scrollCarousel('left')}
                       disabled={!canScrollLeft}
                       aria-label="Previous testimonial"
-                      className="w-10 h-10 rounded-[4px] bg-[#f4f3f2] hover:bg-[#e7e5e4] text-[#1c1917] disabled:opacity-35 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer active:scale-95"
+                      className="w-10 h-10 rounded-[8px] bg-[#f4f3f2] hover:bg-[#e7e5e4] text-[#1c1917] disabled:opacity-35 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer active:scale-95"
                     >
                       <ArrowLeft size={15} />
                     </button>
@@ -1657,7 +1657,7 @@ export default function App() {
                       onClick={() => scrollCarousel('right')}
                       disabled={!canScrollRight}
                       aria-label="Next testimonial"
-                      className="w-10 h-10 rounded-[4px] bg-[#f4f3f2] hover:bg-[#e7e5e4] text-[#1c1917] disabled:opacity-35 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer active:scale-95"
+                      className="w-10 h-10 rounded-[8px] bg-[#f4f3f2] hover:bg-[#e7e5e4] text-[#1c1917] disabled:opacity-35 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer active:scale-95"
                     >
                       <ArrowRight size={15} />
                     </button>
@@ -1684,7 +1684,7 @@ export default function App() {
                         </span>
 
                         <div className="flex flex-col items-end gap-1.5">
-                          <div className="py-1 px-2.5 rounded-[4px] bg-white flex items-center gap-1.5">
+                          <div className="py-1 px-2.5 rounded-[6px] bg-white flex items-center gap-1.5">
                             <Zap size={10} className="text-[#1c1917] fill-[#1c1917]" />
                             <span className="text-[10px] font-mono font-medium tracking-tight text-[#1c1917] uppercase">
                               {rev.metric}
@@ -1833,7 +1833,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={handleCalendlyRedirect}
-                      className="px-6 py-3 bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.99] text-white text-xs sm:text-sm font-medium rounded-[4px] inline-flex items-center gap-2 transition-all cursor-pointer"
+                      className="px-6 py-3 bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.99] text-white text-xs sm:text-sm font-medium rounded-[8px] inline-flex items-center gap-2 transition-all cursor-pointer"
                     >
                       <span>Book a 30-Min Strategy Call</span>
                       <ArrowRight size={14} />
@@ -1863,7 +1863,7 @@ export default function App() {
                   <div
                     role="tablist"
                     aria-label="Booking method"
-                    className="inline-flex items-center p-1 rounded-[6px] bg-[#f4f3f2]"
+                    className="inline-flex items-center p-1 rounded-[10px] bg-[#f4f3f2]"
                   >
                     {[
                       { id: 'calendly' as const, label: 'Book Call on Calendar' },
@@ -1877,7 +1877,7 @@ export default function App() {
                           role="tab"
                           aria-selected={isActive}
                           onClick={() => setBookingTab(tab.id)}
-                          className={`relative px-4 sm:px-5 min-h-[40px] sm:min-h-0 py-2 rounded-[4px] text-xs font-medium transition-colors cursor-pointer ${
+                          className={`relative px-4 sm:px-5 min-h-[40px] sm:min-h-0 py-2 rounded-[6px] text-xs font-medium transition-colors cursor-pointer ${
                             isActive ? 'text-[#1c1917]' : 'text-[#57534e] hover:text-[#1c1917]'
                           }`}
                         >
@@ -1885,7 +1885,7 @@ export default function App() {
                             <motion.span
                               layoutId="booking-tab-pill"
                               transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                              className="absolute inset-0 bg-white rounded-[4px]"
+                              className="absolute inset-0 bg-white rounded-[6px]"
                             />
                           )}
                           <span className="relative z-10">{tab.label}</span>
@@ -1922,7 +1922,7 @@ export default function App() {
                     {formError && (
                       <div
                         role="alert"
-                        className="flex items-center gap-2 p-3 rounded-[6px] bg-[#fef2f2] border border-[#fecaca] text-xs font-medium text-[#991b1b]"
+                        className="flex items-center gap-2 p-3 rounded-[8px] bg-[#fef2f2] border border-[#fecaca] text-xs font-medium text-[#991b1b]"
                       >
                         <AlertCircle size={14} className="shrink-0" />
                         <span>{formError}</span>
@@ -1943,7 +1943,7 @@ export default function App() {
                           setFormData({ ...formData, name: e.target.value });
                           if (formError) setFormError(null);
                         }}
-                        className="w-full bg-white border border-[#e7e5e4] rounded-[6px] px-3.5 py-2.5 text-sm text-[#1c1917] placeholder:text-[#78716c] focus:border-[#1c1917] focus:outline-none transition-colors"
+                        className="w-full bg-white border border-[#e7e5e4] rounded-[8px] px-3.5 py-2.5 text-sm text-[#1c1917] placeholder:text-[#78716c] focus:border-[#1c1917] focus:outline-none transition-colors"
                       />
                     </div>
 
@@ -1961,7 +1961,7 @@ export default function App() {
                           setFormData({ ...formData, email: e.target.value });
                           if (formError) setFormError(null);
                         }}
-                        className="w-full bg-white border border-[#e7e5e4] rounded-[6px] px-3.5 py-2.5 text-sm text-[#1c1917] placeholder:text-[#78716c] focus:border-[#1c1917] focus:outline-none transition-colors"
+                        className="w-full bg-white border border-[#e7e5e4] rounded-[8px] px-3.5 py-2.5 text-sm text-[#1c1917] placeholder:text-[#78716c] focus:border-[#1c1917] focus:outline-none transition-colors"
                       />
                     </div>
 
@@ -1979,7 +1979,7 @@ export default function App() {
                             key={type}
                             aria-pressed={videoType === type}
                             onClick={() => setVideoType(type)}
-                            className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors cursor-pointer ${
+                            className={`px-3 py-1.5 rounded-[8px] text-xs font-medium transition-colors cursor-pointer ${
                               videoType === type
                                 ? 'bg-[#1591DC] text-white'
                                 : 'bg-white text-[#57534e] hover:text-[#1c1917]'
@@ -2000,7 +2000,7 @@ export default function App() {
                             key={b}
                             aria-pressed={budgetRange === b}
                             onClick={() => setBudgetRange(b)}
-                            className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors cursor-pointer ${
+                            className={`px-3 py-1.5 rounded-[8px] text-xs font-medium transition-colors cursor-pointer ${
                               budgetRange === b
                                 ? 'bg-[#1591DC] text-white'
                                 : 'bg-white text-[#57534e] hover:text-[#1c1917]'
@@ -2022,14 +2022,14 @@ export default function App() {
                         placeholder="Tell us about your channels, goals, or reference links..."
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        className="w-full bg-white border border-[#e7e5e4] rounded-[6px] px-3.5 py-2.5 text-sm text-[#1c1917] placeholder:text-[#78716c] focus:border-[#1c1917] focus:outline-none transition-colors resize-none"
+                        className="w-full bg-white border border-[#e7e5e4] rounded-[8px] px-3.5 py-2.5 text-sm text-[#1c1917] placeholder:text-[#78716c] focus:border-[#1c1917] focus:outline-none transition-colors resize-none"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-3.5 bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.99] text-white text-xs font-medium rounded-[4px] tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-all"
+                      className="w-full py-3.5 bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.99] text-white text-xs font-medium rounded-[8px] tracking-wider uppercase flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-all"
                     >
                       {isSubmitting ? (
                         <>
@@ -2131,7 +2131,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleCalendlyRedirect}
-                    className="w-full md:w-auto px-6 py-3.5 bg-white hover:bg-[#f4f3f2] active:scale-[0.99] text-[#1c1917] text-sm font-medium rounded-[4px] inline-flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap"
+                    className="w-full md:w-auto px-6 py-3.5 bg-white hover:bg-[#f4f3f2] active:scale-[0.99] text-[#1c1917] text-sm font-medium rounded-[8px] inline-flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap"
                   >
                     <span>Book a 30-Min Strategy Call</span>
                     <ArrowRight size={15} />
@@ -2169,7 +2169,7 @@ export default function App() {
               href="https://x.com/thomasnguyenMOV"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
+              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[8px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
               title="X"
               aria-label="X profile"
             >
@@ -2180,7 +2180,7 @@ export default function App() {
               href="https://www.instagram.com/thomasvisualeditor/"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
+              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[8px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
               title="Instagram"
               aria-label="Instagram profile"
             >
@@ -2191,7 +2191,7 @@ export default function App() {
               href="https://www.facebook.com/profile.php?id=100063990921099"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
+              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[8px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
               title="Facebook"
               aria-label="Facebook profile"
             >
@@ -2202,7 +2202,7 @@ export default function App() {
               href="https://www.linkedin.com/in/phucxuannguyen/"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
+              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[8px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
               title="LinkedIn"
               aria-label="LinkedIn profile"
             >
@@ -2211,7 +2211,7 @@ export default function App() {
 
             <a
               href="mailto:thomasnguyen.editor@gmail.com"
-              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
+              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[8px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
               title="Email"
               aria-label="Send email to Thomas Nguyen"
             >
@@ -2241,11 +2241,11 @@ export default function App() {
             {/* Top Bar: Counter + Format Pill + Book Call CTA + Close */}
             <div className="w-full max-w-5xl flex items-center justify-between gap-3 text-white pt-1">
               <div className="flex items-center gap-2.5 min-w-0 text-left">
-                <span className="px-2 py-0.5 rounded-[4px] bg-white/15 font-mono text-[11px] shrink-0">
+                <span className="px-2 py-0.5 rounded-[6px] bg-white/15 font-mono text-[11px] shrink-0">
                   {String((lightboxIndex >= 0 ? lightboxIndex : 0) + 1).padStart(2, '0')} /{' '}
                   {String(lightboxPool.length).padStart(2, '0')}
                 </span>
-                <span className="px-2 py-0.5 rounded-[4px] bg-white/10 font-mono text-[11px] text-neutral-300 shrink-0">
+                <span className="px-2 py-0.5 rounded-[6px] bg-white/10 font-mono text-[11px] text-neutral-300 shrink-0">
                   {lightboxVideo.aspect}
                 </span>
               </div>
@@ -2254,7 +2254,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleCalendlyRedirect}
-                  className="hidden sm:inline-flex px-3.5 py-2 rounded-[4px] bg-white hover:bg-[#f4f3f2] text-[#1c1917] text-xs font-medium items-center gap-1.5 transition-colors cursor-pointer"
+                  className="hidden sm:inline-flex px-3.5 py-2 rounded-[8px] bg-white hover:bg-[#f4f3f2] text-[#1c1917] text-xs font-medium items-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <span>Book a Call</span>
                   <ArrowRight size={13} />
@@ -2263,7 +2263,7 @@ export default function App() {
                   type="button"
                   onClick={() => setLightboxVideo(null)}
                   aria-label="Close video lightbox"
-                  className="w-10 h-10 sm:w-9 sm:h-9 rounded-[4px] bg-white hover:bg-[#f4f3f2] text-[#1c1917] flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-10 h-10 sm:w-9 sm:h-9 rounded-[8px] bg-white hover:bg-[#f4f3f2] text-[#1c1917] flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <X size={17} />
                 </button>
@@ -2281,7 +2281,7 @@ export default function App() {
                   setLightboxVideo(lightboxPool[prevIdx]);
                 }}
                 aria-label="Previous piece"
-                className="hidden sm:flex absolute left-2 md:left-6 top-1/2 -translate-y-1/2 z-50 w-10 h-10 rounded-[4px] bg-white hover:bg-[#f4f3f2] text-[#1c1917] items-center justify-center transition-colors cursor-pointer"
+                className="hidden sm:flex absolute left-2 md:left-6 top-1/2 -translate-y-1/2 z-50 w-10 h-10 rounded-[8px] bg-white hover:bg-[#f4f3f2] text-[#1c1917] items-center justify-center transition-colors cursor-pointer"
               >
                 <ArrowLeft size={17} />
               </button>
@@ -2317,7 +2317,7 @@ export default function App() {
                   setLightboxVideo(lightboxPool[nextIdx]);
                 }}
                 aria-label="Next piece"
-                className="hidden sm:flex absolute right-2 md:right-6 top-1/2 -translate-y-1/2 z-50 w-10 h-10 rounded-[4px] bg-white hover:bg-[#f4f3f2] text-[#1c1917] items-center justify-center transition-colors cursor-pointer"
+                className="hidden sm:flex absolute right-2 md:right-6 top-1/2 -translate-y-1/2 z-50 w-10 h-10 rounded-[8px] bg-white hover:bg-[#f4f3f2] text-[#1c1917] items-center justify-center transition-colors cursor-pointer"
               >
                 <ArrowRight size={17} />
               </button>
@@ -2334,7 +2334,7 @@ export default function App() {
                     const prevIdx = (cur - 1 + lightboxPool.length) % lightboxPool.length;
                     setLightboxVideo(lightboxPool[prevIdx]);
                   }}
-                  className="px-4 min-h-[40px] py-2.5 rounded-[4px] bg-white/15 text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 min-h-[40px] py-2.5 rounded-[8px] bg-white/15 text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <ArrowLeft size={14} />
                   <span>Prev</span>
@@ -2342,7 +2342,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleCalendlyRedirect}
-                  className="px-4 min-h-[40px] py-2.5 rounded-[4px] bg-white text-[#1c1917] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 min-h-[40px] py-2.5 rounded-[8px] bg-white text-[#1c1917] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <span>Book a Call</span>
                   <ArrowRight size={13} />
@@ -2355,7 +2355,7 @@ export default function App() {
                     const nextIdx = (cur + 1) % lightboxPool.length;
                     setLightboxVideo(lightboxPool[nextIdx]);
                   }}
-                  className="px-4 min-h-[40px] py-2.5 rounded-[4px] bg-white/15 text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 min-h-[40px] py-2.5 rounded-[8px] bg-white/15 text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <span>Next</span>
                   <ArrowRight size={14} />

@@ -79,18 +79,18 @@ export default function BookingCalendar({ className = '' }: BookingCalendarProps
 
         {/* Quick Meta Indicators */}
         <div className="flex flex-wrap items-center gap-2 text-xs text-[#57534e]">
-          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] bg-[#f4f3f2] text-[#1c1917] font-medium">
+          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[6px] bg-[#f4f3f2] text-[#1c1917] font-medium">
             <Clock size={12} className="text-[#57534e]" />
             <span>30 Mins</span>
           </div>
-          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] bg-[#f4f3f2] text-[#1c1917] font-medium">
+          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[6px] bg-[#f4f3f2] text-[#1c1917] font-medium">
             <Video size={12} className="text-[#57534e]" />
             <span>Google Meet</span>
           </div>
           <button
             onClick={openCalendlyPopup}
             type="button"
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] bg-[#f4f3f2] hover:bg-[#e7e5e4] active:scale-[0.98] text-[#1c1917] font-medium transition-all cursor-pointer text-xs"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[8px] bg-[#f4f3f2] hover:bg-[#e7e5e4] active:scale-[0.98] text-[#1c1917] font-medium transition-all cursor-pointer text-xs"
             title="Expand into full-screen modal"
           >
             <Maximize2 size={11} className="text-[#57534e]" />

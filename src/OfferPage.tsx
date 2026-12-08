@@ -175,7 +175,7 @@ export default function OfferPage() {
       {/* Skip to Content Link (WCAG 2.2 AA) */}
       <a
         href="#offer-main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-black focus:text-white focus:rounded-[4px] focus:text-xs focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-black focus:text-white focus:rounded-[8px] focus:text-xs focus:font-medium"
       >
         Skip to main content
       </a>
@@ -187,7 +187,7 @@ export default function OfferPage() {
             <a
               href="/"
               aria-label="Return to Main Portfolio"
-              className="w-10 h-10 sm:w-auto sm:h-auto sm:px-2 sm:py-1.5 rounded-[4px] bg-[#f4f3f2] sm:bg-transparent hover:bg-[#e7e5e4] sm:hover:bg-[#f4f3f2] inline-flex items-center justify-center gap-1.5 text-xs font-medium text-[#57534e] hover:text-[#1c1917] transition-colors shrink-0 whitespace-nowrap"
+              className="w-10 h-10 sm:w-auto sm:h-auto sm:px-2 sm:py-1.5 rounded-[8px] bg-[#f4f3f2] sm:bg-transparent hover:bg-[#e7e5e4] sm:hover:bg-[#f4f3f2] inline-flex items-center justify-center gap-1.5 text-xs font-medium text-[#57534e] hover:text-[#1c1917] transition-colors shrink-0 whitespace-nowrap"
               title="Return to Main Portfolio"
             >
               <ArrowLeft size={15} className="sm:w-[13px] sm:h-[13px]" />
@@ -217,7 +217,7 @@ export default function OfferPage() {
             <button
               type="button"
               onClick={scrollToCalendar}
-              className="px-4 h-10 sm:h-auto sm:py-2 bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.98] text-white text-xs font-medium rounded-[4px] transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="px-4 h-10 sm:h-auto sm:py-2 bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.98] text-white text-xs font-medium rounded-[8px] transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <span className="sm:hidden">Book Call</span>
               <span className="hidden sm:inline">Book 30-Min Call</span>
@@ -276,7 +276,7 @@ export default function OfferPage() {
                 <button
                   type="button"
                   onClick={scrollToCalendar}
-                  className="w-full sm:w-auto px-7 py-3.5 bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.99] text-white text-sm font-medium rounded-[4px] inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="w-full sm:w-auto px-7 py-3.5 bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.99] text-white text-sm font-medium rounded-[8px] inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   <span>Book a 30-Min Strategy Call</span>
                   <ArrowRight size={15} />
@@ -285,7 +285,7 @@ export default function OfferPage() {
                 <button
                   type="button"
                   onClick={scrollToValueStack}
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-[4px] bg-[#f4f3f2] hover:bg-[#e7e5e4] text-sm font-medium text-[#1c1917] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-[8px] bg-[#f4f3f2] hover:bg-[#e7e5e4] text-sm font-medium text-[#1c1917] transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>See Everything Included</span>
                   <span aria-hidden="true">↓</span>
@@ -484,7 +484,7 @@ export default function OfferPage() {
                 {/* Top Blue Header Bar */}
                 <div className="bg-[#1591DC] text-white px-6 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <span className="px-2.5 py-0.5 rounded-[4px] bg-white text-[#1c1917] text-[10px] font-medium uppercase tracking-wider">
+                    <span className="px-2.5 py-0.5 rounded-[6px] bg-white text-[#1c1917] text-[10px] font-medium uppercase tracking-wider">
                       All-In-One Retainer
                     </span>
                     <span className="text-xs sm:text-sm font-medium text-white">
@@ -506,7 +506,7 @@ export default function OfferPage() {
                       <div className="space-y-2 max-w-2xl flex-1 text-left">
                         <div className="flex flex-wrap items-center gap-2.5">
                           <span
-                            className={`px-2 py-0.5 rounded-[4px] text-[10px] font-medium uppercase tracking-wider ${
+                            className={`px-2 py-0.5 rounded-[6px] text-[10px] font-medium uppercase tracking-wider ${
                               item.isCore
                                 ? 'bg-[#1591DC] text-white'
                                 : 'bg-[#1591DC]/10 text-[#0f7bbd]'
@@ -596,7 +596,7 @@ export default function OfferPage() {
                       <button
                         type="button"
                         onClick={scrollToCalendar}
-                        className="w-full md:w-auto px-7 py-3.5 rounded-[4px] bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.99] text-white text-sm font-medium transition-all flex items-center justify-center gap-2 cursor-pointer"
+                        className="w-full md:w-auto px-7 py-3.5 rounded-[8px] bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.99] text-white text-sm font-medium transition-all flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <span>Book a 30-Min Strategy Call</span>
                         <ArrowRight size={15} />
@@ -705,7 +705,7 @@ export default function OfferPage() {
 
                 <a
                   href="/#work"
-                  className="w-full sm:w-auto shrink-0 px-5 py-2.5 rounded-[4px] bg-[#f4f3f2] hover:bg-[#e7e5e4] text-xs font-medium text-[#1c1917] transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                  className="w-full sm:w-auto shrink-0 px-5 py-2.5 rounded-[8px] bg-[#f4f3f2] hover:bg-[#e7e5e4] text-xs font-medium text-[#1c1917] transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
                 >
                   <span>Watch Video Samples</span>
                   <ArrowUpRight size={13} className="text-[#57534e]" />
@@ -811,7 +811,7 @@ export default function OfferPage() {
               href="https://www.instagram.com/thomasvisualeditor/"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
+              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[8px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
               title="Instagram"
               aria-label="Instagram profile"
             >
@@ -821,7 +821,7 @@ export default function OfferPage() {
               href="https://www.linkedin.com/in/phucxuannguyen/"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
+              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[8px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
               title="LinkedIn"
               aria-label="LinkedIn profile"
             >
@@ -829,7 +829,7 @@ export default function OfferPage() {
             </a>
             <a
               href="mailto:thomasnguyen.editor@gmail.com"
-              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
+              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[8px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
               title="Email"
               aria-label="Send email to Thomas Nguyen"
             >
