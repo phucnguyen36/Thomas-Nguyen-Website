@@ -49,7 +49,7 @@ export default function OfferPage() {
       title: '4x Master YouTube Episodes',
       meta: '10 to 20 min each · 1 video per week',
       outcome:
-        'Story-first pacing that keeps viewers watching past the 3-minute drop-off, edited personally by Thomas.',
+        'Story-first pacing that keeps viewers watching past the 3-minute drop-off, led and reviewed directly by Thomas.',
       bullets: [
         'Custom After Effects motion graphics and Rec.709 color grade',
         'Clean studio audio leveling, sound design, and B-roll pacing'
@@ -122,7 +122,7 @@ export default function OfferPage() {
     {
       metric: 'Who edits',
       oldWay: '3 freelancers or junior agency contractors',
-      engine: 'Thomas edits every frame personally'
+      engine: 'Thomas leads direction, cuts & final QA'
     },
     {
       metric: 'Turnaround',
@@ -148,11 +148,11 @@ export default function OfferPage() {
     },
     {
       q: 'How does the 48-Hour On-Time Guarantee work?',
-      a: 'We set a weekly upload schedule during onboarding. Every scheduled video lands in your Frame.io workspace within 48 hours of footage handoff. If a draft arrives late without prior notice, that video is 100% free and we refund its prorated value immediately.'
+      a: 'We lock in your weekly upload schedule during onboarding. Every scheduled first draft lands in your Frame.io workspace within 48 hours of receiving your raw footage. If a draft ever arrives late, that video is 100% free and we refund its prorated value immediately.'
     },
     {
       q: 'Why do you limit onboarding to 1 new client per month?',
-      a: 'Volume agencies sign 20 clients and hand your footage to junior subcontractors. Thomas personally edits and directs every frame of your 4 YouTube episodes and 12 Reels. Capping onboarding at 1 new partner per month protects 48-hour delivery and senior quality.'
+      a: 'Volume agencies sign 20 accounts and pass your footage to rotating junior freelancers. Thomas personally leads your creative direction, builds your edit style, and reviews every deliverable before it hits Frame.io. Capping onboarding at 1 new partner per month protects 48-hour speed and senior quality.'
     },
     {
       q: 'Is there a long-term contract or lock-in?',
@@ -163,7 +163,7 @@ export default function OfferPage() {
       a: 'You get unlimited revisions inside your private Frame.io workspace. Click any frame on the timeline to leave a note, and we turn around tweaks quickly until the master cut is ready to publish.'
     },
     {
-      q: 'What happens on the 15-minute strategy call?',
+      q: 'What happens on the 30-minute strategy call?',
       a: "We review your current channel, look at what is costing you viewer drop-off, map out your first 4 episodes, and confirm if this month's partner seat is open. If it is not a fit, you still walk away with a clear content plan."
     }
   ];
@@ -219,7 +219,7 @@ export default function OfferPage() {
               className="px-4 py-2 bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.98] text-white text-xs font-medium rounded-[4px] transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <span className="sm:hidden">Book Call</span>
-              <span className="hidden sm:inline">Book 15 Min Call</span>
+              <span className="hidden sm:inline">Book 30-Min Call</span>
               <ArrowRight size={13} />
             </button>
           </div>
@@ -277,7 +277,7 @@ export default function OfferPage() {
                   onClick={scrollToCalendar}
                   className="w-full sm:w-auto px-7 py-3.5 bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.99] text-white text-sm font-medium rounded-[4px] inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
-                  <span>Book a 15-Min Strategy Call</span>
+                  <span>Book a 30-Min Strategy Call</span>
                   <ArrowRight size={15} />
                 </button>
 
@@ -295,8 +295,13 @@ export default function OfferPage() {
                 <div className="flex flex-wrap items-center justify-center gap-2.5">
                   <div className="flex items-center -space-x-2">
                     <img
-                      src="/clients/via_masi.jpg"
-                      alt="Via Masi"
+                      src="/clients/yoni_smolyar.jpg"
+                      alt="Yoni Smolyar"
+                      className="w-7 h-7 rounded-full object-cover border-2 border-white"
+                    />
+                    <img
+                      src="/clients/raul_ocana.jpg"
+                      alt="Raul Ocana"
                       className="w-7 h-7 rounded-full object-cover border-2 border-white"
                     />
                     <img
@@ -307,11 +312,6 @@ export default function OfferPage() {
                     <img
                       src="/clients/eugene_fomin.jpg"
                       alt="Eugene Fomin"
-                      className="w-7 h-7 rounded-full object-cover border-2 border-white"
-                    />
-                    <img
-                      src="/clients/raul_ocana.jpg"
-                      alt="Raul Ocana"
                       className="w-7 h-7 rounded-full object-cover border-2 border-white"
                     />
                   </div>
@@ -328,11 +328,11 @@ export default function OfferPage() {
                 </div>
 
                 <div className="text-xs text-[#57534e] flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1">
-                  <span>Via Masi +210% inbound</span>
+                  <span>800+ videos shipped</span>
                   <span aria-hidden="true">·</span>
-                  <span>Vlady 3.2x sales</span>
+                  <span>48-hour delivery SLA</span>
                   <span aria-hidden="true">·</span>
-                  <span>Eugene Fomin 4.5x views</span>
+                  <span>Month-to-month, no lock-in</span>
                 </div>
               </div>
             </Reveal>
@@ -362,13 +362,13 @@ export default function OfferPage() {
 
                   <div className="p-6 sm:p-7 text-left space-y-1.5">
                     <div className="text-[11px] uppercase tracking-wider text-[#0f7bbd] font-medium">
-                      02 · 48-hour SLA
+                      02 · 48-hour turnaround
                     </div>
                     <h2 className="text-base sm:text-lg font-medium text-[#1c1917] tracking-tight">
-                      We edit &amp; package all 16 cuts
+                      We edit your weekly batch
                     </h2>
                     <p className="text-xs sm:text-sm text-[#57534e] leading-relaxed">
-                      YouTube episode, 3 Reels, and 2 thumbnail options ready fast.
+                      1 YouTube episode, 3 vertical Reels, and 2 thumbnail options every week (16 videos/month).
                     </p>
                   </div>
 
@@ -597,7 +597,7 @@ export default function OfferPage() {
                         onClick={scrollToCalendar}
                         className="w-full md:w-auto px-7 py-3.5 rounded-[4px] bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.99] text-white text-sm font-medium transition-all flex items-center justify-center gap-2 cursor-pointer"
                       >
-                        <span>Book a 15-Min Strategy Call</span>
+                        <span>Book a 30-Min Strategy Call</span>
                         <ArrowRight size={15} />
                       </button>
                       <span className="text-[11px] text-[#57534e] text-center md:text-right">
@@ -632,7 +632,7 @@ export default function OfferPage() {
 
                   <p className="text-xs sm:text-sm text-[#1c1917] leading-relaxed">
                     <strong className="font-medium">
-                      If a first draft is ever late without prior notice, that video is 100% free and we refund its prorated value immediately.
+                      If a first draft ever arrives late after footage handoff, that video is 100% free and we refund its prorated value immediately.
                     </strong>{' '}
                     Unlimited revisions included.
                   </p>
@@ -647,14 +647,14 @@ export default function OfferPage() {
                   </h3>
 
                   <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                    Volume agencies sign 20 accounts and pass raw clips to junior subcontractors.
+                    Volume agencies sign 20 accounts and pass raw clips to rotating junior freelancers.
                   </p>
 
                   <p className="text-xs sm:text-sm text-neutral-100 leading-relaxed">
                     <strong className="font-medium text-white">
-                      Thomas personally edits and directs every frame of your 16 monthly videos.
+                      Thomas personally leads your creative direction, editing workflow, and final QA on every deliverable.
                     </strong>{' '}
-                    To keep 48-hour speed and senior standards intact, we cap new retainer seats at 1 per month.
+                    Capping onboarding at 1 new partner per month keeps 48-hour speed and senior quality intact.
                   </p>
                 </div>
               </div>
@@ -665,8 +665,13 @@ export default function OfferPage() {
                 <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
                   <div className="flex items-center -space-x-2 shrink-0">
                     <img
-                      src="/clients/via_masi.jpg"
-                      alt="Via Masi"
+                      src="/clients/yoni_smolyar.jpg"
+                      alt="Yoni Smolyar"
+                      className="w-10 h-10 rounded-full object-cover border-2 border-white"
+                    />
+                    <img
+                      src="/clients/raul_ocana.jpg"
+                      alt="Raul Ocana"
                       className="w-10 h-10 rounded-full object-cover border-2 border-white"
                     />
                     <img
@@ -677,11 +682,6 @@ export default function OfferPage() {
                     <img
                       src="/clients/eugene_fomin.jpg"
                       alt="Eugene Fomin"
-                      className="w-10 h-10 rounded-full object-cover border-2 border-white"
-                    />
-                    <img
-                      src="/clients/raul_ocana.jpg"
-                      alt="Raul Ocana"
                       className="w-10 h-10 rounded-full object-cover border-2 border-white"
                     />
                   </div>
@@ -697,7 +697,7 @@ export default function OfferPage() {
                       <span className="text-[#57534e]">from 20+ Founders</span>
                     </div>
                     <p className="text-xs text-[#57534e]">
-                      800+ videos shipped · Via Masi +210% inbound · Vlady 3.2x sales · Eugene Fomin 4.5x views
+                      800+ videos shipped for founders, coaches &amp; media teams · Month-to-month, cancel anytime
                     </p>
                   </div>
                 </div>
@@ -778,7 +778,7 @@ export default function OfferPage() {
                   See if your channel is a fit.
                 </h2>
                 <p className="text-sm text-[#57534e] [text-wrap:balance]">
-                  Pick a time below for a 15-minute call with Thomas. We review your channel, map your first 4 episodes, and check availability.
+                  Pick a time below for a 30-minute call with Thomas. We review your channel, map your first 4 episodes, and check availability.
                 </p>
               </div>
             </Reveal>

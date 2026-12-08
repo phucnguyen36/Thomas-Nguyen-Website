@@ -69,10 +69,10 @@ export default function BookingCalendar({ className = '' }: BookingCalendarProps
               <span className="text-sm sm:text-base font-medium text-[#1c1917] tracking-tight">
                 Thomas Nguyen
               </span>
-              <span className="text-xs text-[#57534e]">· Visual Retention Strategist</span>
+              <span className="text-xs text-[#57534e]">· Lead Editor &amp; Creative Director</span>
             </div>
             <p className="text-xs text-[#57534e]">
-              15-Minute Channel Strategy Call · 1-on-1 via Google Meet
+              30-Minute Channel Strategy Call · 1-on-1 via Google Meet
             </p>
           </div>
         </div>
@@ -81,7 +81,7 @@ export default function BookingCalendar({ className = '' }: BookingCalendarProps
         <div className="flex flex-wrap items-center gap-2 text-xs text-[#57534e]">
           <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] bg-[#f4f3f2] text-[#1c1917] font-medium">
             <Clock size={12} className="text-[#57534e]" />
-            <span>15 Mins</span>
+            <span>30 Mins</span>
           </div>
           <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] bg-[#f4f3f2] text-[#1c1917] font-medium">
             <Video size={12} className="text-[#57534e]" />

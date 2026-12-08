@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring } from 'motion/react';
 
 export function ScrollProgressBar() {
@@ -31,47 +31,85 @@ export function Reveal({
   children,
   className = '',
   delay = 0,
-  y = 26,
+  y = 10,
   immediate = false,
-  blur = true
+  blur = false
 }: RevealProps) {
-  const hiddenState = {
-    opacity: 0,
-    y,
-    filter: blur ? 'blur(4px)' : 'blur(0px)'
-  };
+  const ref = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(immediate);
 
-  const visibleState = {
-    opacity: 1,
-    y: 0,
-    filter: 'blur(0px)'
-  };
+  useEffect(() => {
+    if (immediate || isVisible) return;
+    const el = ref.current;
+    if (!el) return;
+
+    const revealIfReached = () => {
+      const rect = el.getBoundingClientRect();
+      // Reveal if inside viewport, within 140px below fold, OR already scrolled past above fold
+      if (rect.top <= window.innerHeight + 140) {
+        setIsVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (revealIfReached()) return;
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight + 140) {
+              setIsVisible(true);
+              observer?.disconnect();
+              break;
+            }
+          }
+        },
+        { rootMargin: '140px 0px 140px 0px', threshold: 0 }
+      );
+      observer.observe(el);
+    }
+
+    const onScrollOrResize = () => {
+      if (revealIfReached()) {
+        window.removeEventListener('scroll', onScrollOrResize);
+        window.removeEventListener('resize', onScrollOrResize);
+        observer?.disconnect();
+      }
+    };
+
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
+    };
+  }, [immediate, isVisible]);
+
+  const hiddenState = blur
+    ? { opacity: 0, y, filter: 'blur(3px)' }
+    : { opacity: 0, y };
+
+  const visibleState = blur
+    ? { opacity: 1, y: 0, filter: 'blur(0px)' }
+    : { opacity: 1, y: 0 };
 
   const transition = {
-    duration: 0.65,
+    duration: 0.32,
     delay: delay / 1000,
     ease: [0.22, 1, 0.36, 1] as const
   };
 
-  if (immediate) {
-    return (
-      <motion.div
-        className={className}
-        initial={hiddenState}
-        animate={visibleState}
-        transition={transition}
-      >
-        {children}
-      </motion.div>
-    );
-  }
-
   return (
     <motion.div
+      ref={ref}
       className={className}
-      initial={hiddenState}
-      whileInView={visibleState}
-      viewport={{ once: true, amount: 0.12 }}
+      initial={immediate ? hiddenState : false}
+      animate={isVisible ? visibleState : hiddenState}
       transition={transition}
     >
       {children}
@@ -91,44 +129,31 @@ export function RevealWords({
   text,
   className = '',
   baseDelay = 40,
-  stepDelay = 34,
-  immediate = true
+  stepDelay = 34
 }: RevealWordsProps) {
   const words = text.trim().split(/\s+/);
 
   return (
     <span className={className}>
       {words.map((word, idx) => {
-        const hiddenState = { opacity: 0, y: 14, filter: 'blur(4px)' };
-        const visibleState = { opacity: 1, y: 0, filter: 'blur(0px)' };
+        const hiddenState = { opacity: 0, y: 8 };
+        const visibleState = { opacity: 1, y: 0 };
         const transition = {
-          duration: 0.6,
+          duration: 0.36,
           delay: (baseDelay + idx * stepDelay) / 1000,
           ease: [0.22, 1, 0.36, 1] as const
         };
 
         return (
           <React.Fragment key={`${word}-${idx}`}>
-            {immediate ? (
-              <motion.span
-                className="inline-block"
-                initial={hiddenState}
-                animate={visibleState}
-                transition={transition}
-              >
-                {word}
-              </motion.span>
-            ) : (
-              <motion.span
-                className="inline-block"
-                initial={hiddenState}
-                whileInView={visibleState}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={transition}
-              >
-                {word}
-              </motion.span>
-            )}
+            <motion.span
+              className="inline-block"
+              initial={hiddenState}
+              animate={visibleState}
+              transition={transition}
+            >
+              {word}
+            </motion.span>
             {idx < words.length - 1 ? ' ' : ''}
           </React.Fragment>
         );

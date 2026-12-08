@@ -3,7 +3,6 @@ import { Reveal, RevealWords, ScrollProgressBar } from './Reveal';
 import { motion, AnimatePresence } from 'motion/react';
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  Search,
   ArrowUpRight,
   ArrowRight,
   ArrowLeft,
@@ -51,7 +50,6 @@ export interface ShowcaseVideoItem {
 }
 
 export default function App() {
-  const [searchQuery, setSearchQuery] = useState('');
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const [bookingTab, setBookingTab] = useState<'calendly' | 'form'>('calendly');
   const [showAllVideos, setShowAllVideos] = useState(false);
@@ -420,44 +418,11 @@ export default function App() {
 
   const clientReviews = [
     {
-      name: 'Bryce Haddock',
-      handle: '@northboundmedia',
-      role: 'Founder, Northbound Media',
-      avatar: '/clients/bryce_haddock.jpg',
-      metric: '+340% Pipeline Calls',
-      comment:
-        "Turnaround is fast and he doesn't need constant hand-holding on revisions. We tested his cuts against our old agency reels and inbound calls picked up almost immediately. Minor caption tweaks on V1, but V2 was perfect.",
-      stars: 4.5,
-      location: 'United States'
-    },
-    {
-      name: 'James Masi',
-      handle: '@via.masi',
-      role: 'Founder, Via Masi Productions',
-      avatar: '/clients/via_masi.jpg',
-      metric: '+210% Inbound Inbox',
-      comment:
-        'Honestly one of the few editors who understands story flow instead of just spamming flashy zooms. Sent him a batch of raw talking head clips and every single hook felt intentional. Saved our team dozens of hours.',
-      stars: 5,
-      location: 'United States'
-    },
-    {
-      name: 'Kaleem Iqbal Hashmi',
-      handle: '@kaleemix',
-      role: 'Founder, Kaleemix Media',
-      avatar: '/clients/kaleemix.jpg',
-      metric: '1.8M Monthly Views',
-      comment:
-        'Thomas has great creative instincts. He knows when to let a moment breathe and when to speed up the cut. Our clients constantly ask who edits our social clips. Super communicative on Slack too.',
-      stars: 5,
-      location: 'United Kingdom'
-    },
-    {
       name: 'Yoni Smolyar',
       handle: '@yoniman.mp4',
       role: 'Founder, The Brainrot App',
       avatar: '/clients/yoni_smolyar.jpg',
-      metric: '+1.2M Organic App Views',
+      metric: 'App Downloads Spiked',
       comment:
         'Dumped raw product demos on Drive and Thomas turned them into hooks that genuinely stopped people from scrolling. Our app downloads spiked within the first week of posting the new series. He just gets short-form pacing.',
       stars: 5,
@@ -468,44 +433,77 @@ export default function App() {
       handle: '@raulteentrena',
       role: 'Fitness Coach & Personal Brand',
       avatar: '/clients/raul_ocana.jpg',
-      metric: '1.4M Organic Reach',
+      metric: 'Verified 48h Delivery',
       comment:
         'My retention graph on Instagram Reels completely changed after Thomas took over the editing. He finds the right b-roll without me having to script every second. 48 hour delivery is real.',
       stars: 4.5,
       location: 'Spain'
     },
     {
-      name: 'Chali Weerakkody',
-      handle: '@editozclub',
-      role: 'Founder, Editoz Club',
-      avatar: '/clients/chali_weerakkody.jpg',
-      metric: '3.8x Engagement Lift',
+      name: 'Vlady',
+      handle: '@vladyography',
+      role: 'Filmmaker & Content Creator',
+      avatar: '/clients/vlady.jpg',
+      metric: 'Sold Out Cohort',
       comment:
-        'No template slop or recycled presets. Custom motion elements and clean sound effects that match the brand identity. Engagement and comments doubled on our recent series.',
+        "As a creator myself I'm very picky with audio leveling and color grade. Thomas surprised me with the first draft quality. Helped us sell out our digital cohort without running paid ads.",
       stars: 4.5,
-      location: 'United Kingdom'
+      location: 'Global'
     },
     {
       name: 'Eugene Fomin',
       handle: '@fomineugeneofficial',
       role: 'Founder, Booster.LLC',
       avatar: '/clients/eugene_fomin.jpg',
-      metric: '4.5x Organic Views',
+      metric: 'Zero Hand-Holding',
       comment:
         "Solid sound design and rhythm. What impressed me most was how quickly he understood our audience tone. Didn't have to explain basic concepts twice. Easily our best freelance hire this year.",
       stars: 5,
       location: 'Global'
     },
     {
-      name: 'Vlady',
-      handle: '@vladyography',
-      role: 'Filmmaker & Content Creator',
-      avatar: '/clients/vlady.jpg',
-      metric: '3.2x Product Sales',
+      name: 'Bryce Haddock',
+      handle: '@northboundmedia',
+      role: 'Founder, Northbound Media',
+      avatar: '/clients/bryce_haddock.jpg',
+      metric: 'Faster Inbound Calls',
       comment:
-        "As a creator myself I'm very picky with audio leveling and color grade. Thomas surprised me with the first draft quality. Helped us sell out our digital cohort without running paid ads.",
+        "Turnaround is fast and he doesn't need constant hand-holding on revisions. We tested his cuts against our old agency reels and inbound calls picked up almost immediately. Minor caption tweaks on V1, but V2 was perfect.",
       stars: 4.5,
-      location: 'Global'
+      location: 'United States'
+    },
+    {
+      name: 'James Masi',
+      handle: '@via.masi',
+      role: 'Founder, Via Masi Productions',
+      avatar: '/clients/via_masi.jpg',
+      metric: 'Dozens of Hours Saved',
+      comment:
+        'Honestly one of the few editors who understands story flow instead of just spamming flashy zooms. Sent him a batch of raw talking head clips and every single hook felt intentional. Saved our team dozens of hours.',
+      stars: 5,
+      location: 'United States'
+    },
+    {
+      name: 'Chali Weerakkody',
+      handle: '@editozclub',
+      role: 'Founder, Editoz Club',
+      avatar: '/clients/chali_weerakkody.jpg',
+      metric: '2x Comments & Reach',
+      comment:
+        'No template slop or recycled presets. Custom motion elements and clean sound effects that match the brand identity. Engagement and comments doubled on our recent series.',
+      stars: 4.5,
+      location: 'United Kingdom'
+    },
+    {
+      name: 'Kaleem Iqbal Hashmi',
+      handle: '@kaleemix',
+      role: 'Founder, Kaleemix Media',
+      avatar: '/clients/kaleemix.jpg',
+      metric: 'Client-Requested Cuts',
+      comment:
+        'Thomas has great creative instincts. He knows when to let a moment breathe and when to speed up the cut. Our clients constantly ask who edits our social clips. Super communicative on Slack too.',
+      stars: 5,
+      location: 'United Kingdom'
     }
   ];
 
@@ -519,34 +517,10 @@ export default function App() {
       hClass: 'h-5 sm:h-6'
     },
     {
-      name: 'Kaleemix Media',
-      src: '/brands/kaleemix_white.png',
-      href: 'https://kaleemix.com/',
-      hClass: 'h-4 sm:h-5'
-    },
-    {
-      name: 'Northbound Media',
-      src: '/brands/northbound_media_white.png',
-      href: 'https://goingnorthbound.com/',
-      hClass: 'h-4.5 sm:h-5.5'
-    },
-    {
       name: 'Wizlo',
       src: '/brands/wizlo_white.svg',
       href: 'https://www.wizlo.com/',
       hClass: 'h-5 sm:h-6'
-    },
-    {
-      name: 'Editoz Club',
-      src: '/brands/editoz_club_white.png',
-      href: 'https://editozclub.com/',
-      hClass: 'h-4 sm:h-5'
-    },
-    {
-      name: 'Via Masi',
-      src: '/brands/viamasi_white.svg',
-      href: 'https://www.viamasi.com/',
-      hClass: 'h-3.5 sm:h-4.5'
     },
     {
       name: 'SaaS Navigator',
@@ -561,16 +535,40 @@ export default function App() {
       hClass: 'h-4 sm:h-5'
     },
     {
+      name: 'Checkmate',
+      src: '/brands/checkmate_white.svg',
+      href: 'https://www.itsacheckmate.com/',
+      hClass: 'h-5 sm:h-6'
+    },
+    {
+      name: 'Via Masi',
+      src: '/brands/viamasi_white.svg',
+      href: 'https://www.viamasi.com/',
+      hClass: 'h-3.5 sm:h-4.5'
+    },
+    {
+      name: 'Northbound Media',
+      src: '/brands/northbound_media_white.png',
+      href: 'https://goingnorthbound.com/',
+      hClass: 'h-4.5 sm:h-5.5'
+    },
+    {
+      name: 'Kaleemix Media',
+      src: '/brands/kaleemix_white.png',
+      href: 'https://kaleemix.com/',
+      hClass: 'h-4 sm:h-5'
+    },
+    {
       name: 'CreateMore',
       src: '/brands/createmore_white.png',
       href: 'https://www.createmore.us/',
       hClass: 'h-5 sm:h-6'
     },
     {
-      name: 'Checkmate',
-      src: '/brands/checkmate_white.svg',
-      href: 'https://www.itsacheckmate.com/',
-      hClass: 'h-5 sm:h-6'
+      name: 'Editoz Club',
+      src: '/brands/editoz_club_white.png',
+      href: 'https://editozclub.com/',
+      hClass: 'h-4 sm:h-5'
     }
   ];
 
@@ -615,22 +613,14 @@ export default function App() {
     }
   }, []);
 
-  const filteredVideos = showcaseVideos.filter((v) => {
-    const matchesFormat = formatFilter === 'all' || v.aspect === formatFilter;
-    const q = searchQuery.trim().toLowerCase();
-    const matchesQuery =
-      !q ||
-      v.title.toLowerCase().includes(q) ||
-      v.tag.toLowerCase().includes(q) ||
-      v.formatLabel.toLowerCase().includes(q) ||
-      v.author.toLowerCase().includes(q) ||
-      v.metric.toLowerCase().includes(q);
-    return matchesFormat && matchesQuery;
-  });
+  const filteredVideos =
+    formatFilter === 'all'
+      ? showcaseVideos
+      : showcaseVideos.filter((v) => v.aspect === formatFilter);
 
   const reelsCount = showcaseVideos.filter((v) => v.aspect === '9:16').length;
   const wideCount = showcaseVideos.filter((v) => v.aspect === '16:9').length;
-  const isDefaultAllGrid = formatFilter === 'all' && searchQuery.trim() === '';
+  const isDefaultAllGrid = formatFilter === 'all';
   const verticalVideos = filteredVideos.filter((v) => v.aspect === '9:16');
   const horizontalVideos = filteredVideos.filter((v) => v.aspect === '16:9');
   const displayedVerticalVideos = showAllVideos ? verticalVideos : verticalVideos.slice(0, 8);
@@ -663,15 +653,15 @@ export default function App() {
   const faqs = [
     {
       q: 'What makes your editing different from standard freelance editors?',
-      a: 'Most freelance editors simply trim clips and add template presets. We operate as direct response conversion partners, engineering hook retention in the first 3 seconds, custom keyframing After Effects graphics, and pacing that guides the viewer directly toward your offer.'
+      a: 'Most freelance editors trim clips and drop in generic CapCut templates. You work directly with Thomas as your lead editor and creative director. We review your opening hook before you film, build custom After Effects motion, mix clean audio, and pace every cut to hold viewer attention.'
     },
     {
-      q: 'How does your 100% money back guarantee work?',
-      a: 'It is an ironclad commitment. We set explicit view and retention targets prior to kickoff. If we do not hit those benchmarks within the 90 day window, you receive a full refund with zero friction and no awkward questions asked.'
+      q: 'How does the 48-Hour On-Time Guarantee work?',
+      a: 'We lock in your weekly upload schedule during onboarding. Every scheduled first draft lands in your Frame.io workspace within 48 hours of receiving your raw footage. If a draft ever arrives late, that video is 100% free and we refund its prorated value immediately.'
     },
     {
       q: 'How fast is the delivery turnaround?',
-      a: 'Our standard turnaround time is 48 hours per video. For high volume partners or urgent campaign deadlines, we also offer 24 hour expedited delivery.'
+      a: 'Every scheduled first draft lands within 48 hours of footage handoff. Once you leave timestamped notes on Frame.io, revisions turn around quickly so you never miss an upload day.'
     },
     {
       q: 'How do we collaborate and send footage?',
@@ -679,7 +669,7 @@ export default function App() {
     },
     {
       q: 'What if I need changes on the video?',
-      a: 'We offer unlimited revisions until you are completely satisfied with the pacing, retention score, and visual quality of the final master.'
+      a: 'We offer unlimited revisions inside Frame.io until you are completely happy with the pacing, visuals, and final cut.'
     },
     {
       q: 'What payment methods do you accept?',
@@ -743,7 +733,7 @@ export default function App() {
       qty: '12x',
       unit: 'per month',
       title: 'Vertical Short-Form Reels',
-      badge: '85%+ 5S Retention',
+      badge: null as string | null,
       summary:
         'Extracted from your weekly recording into native 9:16 assets for Reels, TikTok, and Shorts.',
       specs: ['3x weekly output', 'Custom AE Motion', 'Layered SFX']
@@ -805,14 +795,6 @@ export default function App() {
               </a>
               <a href="#results" className="hover:text-[#1c1917] transition-colors whitespace-nowrap">
                 Reviews
-              </a>
-              <a
-                href="/offer"
-                onClick={handleOfferRedirect}
-                className="text-[#1c1917] hover:opacity-70 transition-opacity inline-flex items-center gap-1 whitespace-nowrap"
-              >
-                <span>30-Day Offer</span>
-                <ArrowUpRight size={12} />
               </a>
               <a href="#faq" className="hover:text-[#1c1917] transition-colors whitespace-nowrap">
                 FAQ
@@ -906,13 +888,6 @@ export default function App() {
                 >
                   FAQ
                 </a>
-                <a
-                  href="#booking"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="py-2.5 px-3 rounded-[4px] hover:bg-[#f4f3f2]"
-                >
-                  Book Call
-                </a>
               </div>
             </motion.nav>
           )}
@@ -964,7 +939,7 @@ export default function App() {
                   onClick={handleCalendlyRedirect}
                   className="w-full sm:w-auto px-6 py-3 bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.99] text-white text-sm font-medium rounded-[4px] inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
-                  <span>Book a 15 Min Strategy Call</span>
+                  <span>Book a 30-Min Strategy Call</span>
                   <ArrowRight size={14} />
                 </button>
 
@@ -972,7 +947,7 @@ export default function App() {
                   href="#work"
                   className="w-full sm:w-auto px-5 py-3 bg-[#f4f3f2] hover:bg-[#e7e5e4] text-sm font-medium text-[#1c1917] rounded-[4px] transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
                 >
-                  <span>Watch Client Results</span>
+                  <span>Watch Work Samples</span>
                   <span aria-hidden="true">↓</span>
                 </a>
               </div>
@@ -980,8 +955,13 @@ export default function App() {
               <div className="pt-4 flex flex-wrap items-center justify-center gap-2.5">
                 <div className="flex items-center -space-x-2">
                   <img
-                    src="/clients/via_masi.jpg"
-                    alt="Via Masi"
+                    src="/clients/yoni_smolyar.jpg"
+                    alt="Yoni Smolyar"
+                    className="w-7 h-7 rounded-full object-cover border-2 border-white"
+                  />
+                  <img
+                    src="/clients/raul_ocana.jpg"
+                    alt="Raul Ocana"
                     className="w-7 h-7 rounded-full object-cover border-2 border-white"
                   />
                   <img
@@ -992,11 +972,6 @@ export default function App() {
                   <img
                     src="/clients/eugene_fomin.jpg"
                     alt="Eugene Fomin"
-                    className="w-7 h-7 rounded-full object-cover border-2 border-white"
-                  />
-                  <img
-                    src="/clients/raul_ocana.jpg"
-                    alt="Raul Ocana"
                     className="w-7 h-7 rounded-full object-cover border-2 border-white"
                   />
                 </div>
@@ -1022,8 +997,8 @@ export default function App() {
           <div className="max-w-[1160px] mx-auto px-4 sm:px-6 space-y-8">
             <Reveal>
               <h2 className="text-[18px] sm:text-[22px] font-medium tracking-[-0.02em] text-[#1c1917] leading-[1.4] text-left">
-                Trusted by high-growth{' '}
-                <span className="text-[#1591DC]">founders worldwide.</span>
+                Trusted by founders, coaches, and{' '}
+                <span className="text-[#1591DC]">media teams worldwide.</span>
               </h2>
             </Reveal>
 
@@ -1100,9 +1075,9 @@ export default function App() {
               </div>
             </Reveal>
 
-            {/* Unified Controls Bar: Format Filter Tabs + Search + View Switcher */}
-            <Reveal delay={80}>
-              <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+            {/* Unified Controls Bar: Format Filter Tabs + View Switcher */}
+            <Reveal delay={60}>
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 {/* Format Filter Tabs */}
                 <div
                   role="tablist"
@@ -1142,68 +1117,39 @@ export default function App() {
                   })}
                 </div>
 
-                {/* Search + View Toggle */}
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                  {viewMode === 'grid' && (
-                    <div className="bg-[#f4f3f2] border border-transparent rounded-[4px] px-3.5 py-2 flex items-center gap-2 w-full sm:w-64 focus-within:bg-white focus-within:border-[#1c1917] transition-colors">
-                      <Search size={14} className="text-[#57534e] shrink-0" />
-                      <label htmlFor="project-search" className="sr-only">
-                        Filter by client, format, or result
-                      </label>
-                      <input
-                        id="project-search"
-                        type="text"
-                        placeholder="Filter by style or format..."
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        className="bg-transparent border-none outline-none focus-visible:outline-none text-xs text-[#1c1917] placeholder:text-[#78716c] w-full"
-                      />
-                      {searchQuery && (
-                        <button
-                          type="button"
-                          onClick={() => setSearchQuery('')}
-                          aria-label="Clear filter"
-                          className="text-[#57534e] hover:text-[#1c1917] cursor-pointer"
-                        >
-                          <X size={13} />
-                        </button>
-                      )}
-                    </div>
-                  )}
-
-                  <div
-                    role="tablist"
-                    aria-label="Portfolio layout view"
-                    className="inline-flex items-center p-1 rounded-[6px] bg-[#f4f3f2] self-start sm:self-auto"
+                {/* View Toggle */}
+                <div
+                  role="tablist"
+                  aria-label="Portfolio layout view"
+                  className="inline-flex items-center p-1 rounded-[6px] bg-[#f4f3f2] self-start sm:self-auto"
+                >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={viewMode === 'grid'}
+                    onClick={() => setViewMode('grid')}
+                    className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap ${
+                      viewMode === 'grid'
+                        ? 'bg-white text-[#1c1917]'
+                        : 'text-[#57534e] hover:text-[#1c1917]'
+                    }`}
                   >
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={viewMode === 'grid'}
-                      onClick={() => setViewMode('grid')}
-                      className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap ${
-                        viewMode === 'grid'
-                          ? 'bg-white text-[#1c1917]'
-                          : 'text-[#57534e] hover:text-[#1c1917]'
-                      }`}
-                    >
-                      <LayoutGrid size={12} />
-                      <span>Grid</span>
-                    </button>
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={viewMode === 'carousel'}
-                      onClick={() => setViewMode('carousel')}
-                      className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                        viewMode === 'carousel'
-                          ? 'bg-white text-[#1c1917]'
-                          : 'text-[#57534e] hover:text-[#1c1917]'
-                      }`}
-                    >
-                      Motion Stream
-                    </button>
-                  </div>
+                    <LayoutGrid size={12} />
+                    <span>Grid</span>
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={viewMode === 'carousel'}
+                    onClick={() => setViewMode('carousel')}
+                    className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                      viewMode === 'carousel'
+                        ? 'bg-white text-[#1c1917]'
+                        : 'text-[#57534e] hover:text-[#1c1917]'
+                    }`}
+                  >
+                    Motion Stream
+                  </button>
                 </div>
               </div>
             </Reveal>
@@ -1290,39 +1236,16 @@ export default function App() {
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="space-y-10"
                 >
-                  {filteredVideos.length === 0 ? (
-                    <div className="rounded-[16px] bg-[#f4f3f2] p-10 text-center space-y-3">
-                      <p className="text-sm font-medium text-[#1c1917]">
-                        No projects matched &ldquo;{searchQuery}&rdquo;.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSearchQuery('');
-                          setFormatFilter('all');
-                        }}
-                        className="px-4 py-2 rounded-[4px] bg-white hover:bg-[#fafaf9] text-xs font-medium text-[#1c1917] cursor-pointer"
-                      >
-                        Reset filter
-                      </button>
-                    </div>
-                  ) : isDefaultAllGrid ? (
+                  {isDefaultAllGrid ? (
                     <>
                       {/* 9:16 Vertical Reels Grid */}
                       <div className="space-y-4">
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
-                          {displayedVerticalVideos.map((video, idx) => (
+                          {displayedVerticalVideos.map((video) => (
                             <motion.div
                               key={video.id}
-                              initial={{ opacity: 0, y: 18 }}
-                              whileInView={{ opacity: 1, y: 0 }}
-                              viewport={{ once: true, amount: 0.1 }}
-                              transition={{
-                                duration: 0.5,
-                                delay: Math.min(idx * 0.05, 0.25),
-                                ease: [0.22, 1, 0.36, 1]
-                              }}
                               whileHover={{ y: -4 }}
+                              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                               className="group text-left"
                             >
                               <button
@@ -1383,18 +1306,11 @@ export default function App() {
                             </span>
                           </div>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                            {horizontalVideos.map((video, idx) => (
+                            {horizontalVideos.map((video) => (
                               <motion.div
                                 key={video.id}
-                                initial={{ opacity: 0, y: 18 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, amount: 0.12 }}
-                                transition={{
-                                  duration: 0.5,
-                                  delay: idx * 0.08,
-                                  ease: [0.22, 1, 0.36, 1]
-                                }}
                                 whileHover={{ y: -4 }}
+                                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                                 className="group text-left"
                               >
                                 <button
@@ -1641,7 +1557,7 @@ export default function App() {
                           48-Hour First Draft
                         </div>
                         <div className="text-xs text-[#57534e]">
-                          On-time or next edit free
+                          Late first draft? That video is free
                         </div>
                       </div>
                     </div>
@@ -1673,13 +1589,19 @@ export default function App() {
                 </div>
 
                 {/* Retainer Footer Action */}
-                <div className="bg-white border-t border-[#e7e5e4] px-6 sm:px-7 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <div className="text-center sm:text-left space-y-0.5">
-                    <div className="text-sm sm:text-base font-medium text-[#1c1917] tracking-tight">
-                      The 30-Day Content Engine
+                <div className="bg-white border-t border-[#e7e5e4] px-6 sm:px-7 py-5 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div className="text-center sm:text-left space-y-1">
+                    <div className="flex flex-wrap items-baseline justify-center sm:justify-start gap-2.5">
+                      <span className="text-2xl sm:text-3xl font-medium text-[#1c1917] tracking-[-0.03em] tabular-nums">
+                        $2,500
+                        <span className="text-xs sm:text-sm font-normal text-[#57534e]">/month</span>
+                      </span>
+                      <span className="text-xs sm:text-sm text-[#78716c] line-through tabular-nums">
+                        $4,500/mo standalone
+                      </span>
                     </div>
                     <p className="text-xs sm:text-sm text-[#57534e]">
-                      Standalone market value $4,500/mo bundled into one turnkey partnership.
+                      The 30-Day Content Engine · $156 per finished video · Month-to-month, cancel anytime.
                     </p>
                   </div>
                   <a
@@ -1687,7 +1609,7 @@ export default function App() {
                     onClick={handleOfferRedirect}
                     className="w-full sm:w-auto shrink-0 px-5 py-3 rounded-[4px] bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.99] text-white text-xs sm:text-sm font-medium transition-all inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap group"
                   >
-                    <span>View Full 30-Day Offer</span>
+                    <span>See Full Breakdown</span>
                     <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
                   </a>
                 </div>
@@ -1709,7 +1631,7 @@ export default function App() {
 
                 <div className="flex flex-col sm:flex-row sm:items-end md:items-center gap-5">
                   <p className="text-sm text-[#57534e] max-w-sm font-normal leading-relaxed text-left">
-                    Real revenue, inbound pipeline growth, and retention results from founders worldwide.
+                    What founders, coaches, and media teams say after handing off their editing.
                   </p>
 
                   <div className="flex items-center gap-2 shrink-0">
@@ -1869,15 +1791,15 @@ export default function App() {
                   </h2>
 
                   <p className="text-sm sm:text-[15px] text-[#57534e] leading-[1.6]">
-                    Hi, I&apos;m Thomas. I am a visual retention strategist and direct response video editor partnering with founders, executive coaches, and creators worldwide.
+                    Hi, I&apos;m Thomas. I lead creative direction and video post-production for founders, coaches, and growing brands worldwide.
                   </p>
 
                   <p className="text-sm sm:text-[15px] text-[#57534e] leading-[1.6]">
-                    I spent 3 years analyzing viewer drop off curves at 2 a.m. and testing hundreds of hook variations. Most creators lose 60% of their audience in the first 3 seconds not because their message is weak, but because generic editing kills momentum.
+                    Over the past 3 years, I have shipped 800+ edits and studied where viewers actually drop off. Most creators lose half their audience in the first few seconds not because their ideas are weak, but because slow, generic cuts kill momentum.
                   </p>
 
                   <p className="text-sm sm:text-[15px] text-[#57534e] leading-[1.6]">
-                    I don&apos;t use generic CapCut presets or flashy filler. Every cut, sound effect, and motion graphic is built to turn passive scrollers into paying clients.
+                    You never get handed off to rotating junior freelancers. I personally direct your hook pacing, build your edit style, and review every final cut before it lands in Frame.io.
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs sm:text-sm text-[#1c1917] font-medium">
@@ -1905,7 +1827,7 @@ export default function App() {
                       onClick={handleCalendlyRedirect}
                       className="px-6 py-3 bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.99] text-white text-xs sm:text-sm font-medium rounded-[4px] inline-flex items-center gap-2 transition-all cursor-pointer"
                     >
-                      <span>Book a 15 Min Strategy Call</span>
+                      <span>Book a 30-Min Strategy Call</span>
                       <ArrowRight size={14} />
                     </button>
                   </div>
@@ -1923,7 +1845,7 @@ export default function App() {
             <Reveal>
               <div className="text-center space-y-2.5">
                 <h2 className="text-[30px] sm:text-[38px] font-medium tracking-[-0.03em] text-[#1c1917] leading-[1.12]">
-                  Schedule your 15 minute strategy call.
+                  Schedule your 30-minute strategy call.
                 </h2>
                 <p className="text-sm text-[#57534e]">
                   Lock in your onboarding slot and review your channel retention plan directly with Thomas.
@@ -2193,7 +2115,7 @@ export default function App() {
                     Turn your raw footage into paying clients.
                   </h2>
                   <p className="text-sm text-white/90 leading-relaxed">
-                    Handcrafted neuro pacing, bespoke After Effects motion, and 48-hour studio delivery.
+                    Story-first pacing, custom After Effects motion, and guaranteed 48-hour delivery.
                   </p>
                 </div>
 
@@ -2203,7 +2125,7 @@ export default function App() {
                     onClick={handleCalendlyRedirect}
                     className="w-full md:w-auto px-6 py-3.5 bg-white hover:bg-[#f4f3f2] active:scale-[0.99] text-[#1c1917] text-sm font-medium rounded-[4px] inline-flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap"
                   >
-                    <span>Book a 15 Min Strategy Call</span>
+                    <span>Book a 30-Min Strategy Call</span>
                     <ArrowRight size={15} />
                   </button>
                 </div>
