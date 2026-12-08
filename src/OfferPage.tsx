@@ -183,13 +183,14 @@ export default function OfferPage() {
       {/* STICKY HEADER */}
       <header className="sticky top-0 z-40 w-full bg-white/92 backdrop-blur-md border-b border-[#e7e5e4]">
         <div className="max-w-[1200px] mx-auto h-[68px] px-4 sm:px-6 lg:px-10 flex justify-between items-center gap-3">
-          <div className="flex items-center gap-3.5 min-w-0">
+          <div className="flex items-center gap-3 min-w-0">
             <a
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#57534e] hover:text-[#1c1917] transition-colors shrink-0 whitespace-nowrap"
+              aria-label="Return to Main Portfolio"
+              className="w-10 h-10 sm:w-auto sm:h-auto sm:px-2 sm:py-1.5 rounded-[4px] bg-[#f4f3f2] sm:bg-transparent hover:bg-[#e7e5e4] sm:hover:bg-[#f4f3f2] inline-flex items-center justify-center gap-1.5 text-xs font-medium text-[#57534e] hover:text-[#1c1917] transition-colors shrink-0 whitespace-nowrap"
               title="Return to Main Portfolio"
             >
-              <ArrowLeft size={13} />
+              <ArrowLeft size={15} className="sm:w-[13px] sm:h-[13px]" />
               <span className="hidden sm:inline">Portfolio</span>
             </a>
 
@@ -216,7 +217,7 @@ export default function OfferPage() {
             <button
               type="button"
               onClick={scrollToCalendar}
-              className="px-4 py-2 bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.98] text-white text-xs font-medium rounded-[4px] transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="px-4 h-10 sm:h-auto sm:py-2 bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.98] text-white text-xs font-medium rounded-[4px] transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <span className="sm:hidden">Book Call</span>
               <span className="hidden sm:inline">Book 30-Min Call</span>
@@ -240,7 +241,7 @@ export default function OfferPage() {
               </div>
             </Reveal>
 
-            <h1 className="text-[30px] sm:text-[42px] lg:text-[52px] font-semibold tracking-[-0.03em] text-[#1c1917] leading-[1.08] max-w-4xl mx-auto">
+            <h1 className="text-[26px] sm:text-[42px] lg:text-[52px] font-semibold tracking-[-0.03em] text-[#1c1917] leading-[1.08] max-w-4xl mx-auto">
               <span className="block">
                 <RevealWords
                   text="Turn 45 minutes a week"
@@ -810,29 +811,29 @@ export default function OfferPage() {
               href="https://www.instagram.com/thomasvisualeditor/"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-8 h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
+              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
               title="Instagram"
               aria-label="Instagram profile"
             >
-              <Instagram size={14} />
+              <Instagram size={15} className="sm:w-[14px] sm:h-[14px]" />
             </a>
             <a
               href="https://www.linkedin.com/in/phucxuannguyen/"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-8 h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
+              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
               title="LinkedIn"
               aria-label="LinkedIn profile"
             >
-              <Linkedin size={14} />
+              <Linkedin size={15} className="sm:w-[14px] sm:h-[14px]" />
             </a>
             <a
               href="mailto:thomasnguyen.editor@gmail.com"
-              className="w-8 h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
+              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
               title="Email"
               aria-label="Send email to Thomas Nguyen"
             >
-              <Mail size={14} />
+              <Mail size={15} className="sm:w-[14px] sm:h-[14px]" />
             </a>
           </div>
         </div>

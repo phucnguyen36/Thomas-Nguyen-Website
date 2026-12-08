@@ -814,7 +814,7 @@ export default function App() {
             <button
               type="button"
               onClick={handleCalendlyRedirect}
-              className="px-4 py-2 bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.98] text-white text-xs font-medium rounded-[4px] transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="px-4 h-10 sm:h-auto sm:py-2 bg-[#1591DC] hover:bg-[#0f7bbd] active:scale-[0.98] text-white text-xs font-medium rounded-[4px] transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
               <span>Book Call</span>
               <ArrowRight size={13} />
@@ -825,7 +825,7 @@ export default function App() {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="lg:hidden w-9 h-9 rounded-[4px] bg-[#f4f3f2] hover:bg-[#e7e5e4] text-[#1c1917] flex items-center justify-center cursor-pointer"
+              className="lg:hidden w-10 h-10 rounded-[4px] bg-[#f4f3f2] hover:bg-[#e7e5e4] text-[#1c1917] flex items-center justify-center cursor-pointer"
             >
               {mobileMenuOpen ? <X size={16} /> : <Menu size={16} />}
             </button>
@@ -1282,7 +1282,7 @@ export default function App() {
                             <button
                               type="button"
                               onClick={() => setShowAllVideos(!showAllVideos)}
-                              className="px-5 py-2.5 bg-[#f4f3f2] hover:bg-[#e7e5e4] text-[#1c1917] text-xs font-medium rounded-[4px] inline-flex items-center gap-2 transition-colors cursor-pointer"
+                              className="px-5 min-h-[40px] sm:min-h-0 py-2.5 bg-[#f4f3f2] hover:bg-[#e7e5e4] text-[#1c1917] text-xs font-medium rounded-[4px] inline-flex items-center gap-2 transition-colors cursor-pointer"
                             >
                               <span>
                                 {showAllVideos
@@ -1742,12 +1742,13 @@ export default function App() {
                 ))}
               </div>
 
-              <div className="pt-6 flex items-center justify-center gap-2">
+              <div className="pt-4 flex items-center justify-center gap-0.5">
                 {clientReviews.map((_, idx) => (
                   <button
                     key={idx}
                     type="button"
                     onClick={() => {
+                      setActiveSlideIndex(idx);
                       if (carouselRef.current) {
                         const card = carouselRef.current.querySelector('[data-review-card]') as HTMLElement;
                         const step = card ? card.offsetWidth + 24 : 380;
@@ -1758,10 +1759,17 @@ export default function App() {
                       }
                     }}
                     aria-label={`Go to review ${idx + 1}`}
-                    className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                      idx === activeSlideIndex ? 'w-6 bg-[#1591DC]' : 'w-1.5 bg-[#d6d3d1] hover:bg-[#78716c]'
-                    }`}
-                  />
+                    aria-current={idx === activeSlideIndex ? 'true' : undefined}
+                    className="h-9 min-w-[24px] px-1.5 flex items-center justify-center cursor-pointer group"
+                  >
+                    <span
+                      className={`h-1.5 rounded-full transition-all block ${
+                        idx === activeSlideIndex
+                          ? 'w-6 bg-[#1591DC]'
+                          : 'w-1.5 bg-[#d6d3d1] group-hover:bg-[#78716c]'
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
             </Reveal>
@@ -1869,7 +1877,7 @@ export default function App() {
                           role="tab"
                           aria-selected={isActive}
                           onClick={() => setBookingTab(tab.id)}
-                          className={`relative px-5 py-2 rounded-[4px] text-xs font-medium transition-colors cursor-pointer ${
+                          className={`relative px-4 sm:px-5 min-h-[40px] sm:min-h-0 py-2 rounded-[4px] text-xs font-medium transition-colors cursor-pointer ${
                             isActive ? 'text-[#1c1917]' : 'text-[#57534e] hover:text-[#1c1917]'
                           }`}
                         >
@@ -2144,12 +2152,12 @@ export default function App() {
               alt="Thomas Nguyen"
               className="w-6 h-6 rounded-full object-cover grayscale"
             />
-            <p className="text-xs text-[#57534e]">
+            <p className="text-xs text-[#57534e] text-center sm:text-left">
               &copy; 2026 Thomas Nguyen Studio. All rights reserved. ·{' '}
               <a
                 href="/offer"
                 onClick={handleOfferRedirect}
-                className="hover:text-[#1c1917] text-[#1c1917] font-medium transition-colors"
+                className="hover:text-[#1c1917] text-[#1c1917] font-medium transition-colors whitespace-nowrap"
               >
                 30-Day Offer
               </a>
@@ -2161,53 +2169,53 @@ export default function App() {
               href="https://x.com/thomasnguyenMOV"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-8 h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
+              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
               title="X"
               aria-label="X profile"
             >
-              <XLogo size={12} />
+              <XLogo size={13} />
             </a>
 
             <a
               href="https://www.instagram.com/thomasvisualeditor/"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-8 h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
+              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
               title="Instagram"
               aria-label="Instagram profile"
             >
-              <Instagram size={14} />
+              <Instagram size={15} className="sm:w-[14px] sm:h-[14px]" />
             </a>
 
             <a
               href="https://www.facebook.com/profile.php?id=100063990921099"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-8 h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
+              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
               title="Facebook"
               aria-label="Facebook profile"
             >
-              <Facebook size={14} />
+              <Facebook size={15} className="sm:w-[14px] sm:h-[14px]" />
             </a>
 
             <a
               href="https://www.linkedin.com/in/phucxuannguyen/"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-8 h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
+              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
               title="LinkedIn"
               aria-label="LinkedIn profile"
             >
-              <Linkedin size={14} />
+              <Linkedin size={15} className="sm:w-[14px] sm:h-[14px]" />
             </a>
 
             <a
               href="mailto:thomasnguyen.editor@gmail.com"
-              className="w-8 h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
+              className="w-10 h-10 sm:w-8 sm:h-8 rounded-[4px] bg-[#f4f3f2] text-[#57534e] hover:text-[#1c1917] hover:bg-[#e7e5e4] transition-colors flex items-center justify-center"
               title="Email"
               aria-label="Send email to Thomas Nguyen"
             >
-              <Mail size={14} />
+              <Mail size={15} className="sm:w-[14px] sm:h-[14px]" />
             </a>
           </div>
         </div>
@@ -2255,7 +2263,7 @@ export default function App() {
                   type="button"
                   onClick={() => setLightboxVideo(null)}
                   aria-label="Close video lightbox"
-                  className="w-9 h-9 rounded-[4px] bg-white hover:bg-[#f4f3f2] text-[#1c1917] flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-10 h-10 sm:w-9 sm:h-9 rounded-[4px] bg-white hover:bg-[#f4f3f2] text-[#1c1917] flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <X size={17} />
                 </button>
@@ -2326,7 +2334,7 @@ export default function App() {
                     const prevIdx = (cur - 1 + lightboxPool.length) % lightboxPool.length;
                     setLightboxVideo(lightboxPool[prevIdx]);
                   }}
-                  className="px-3.5 py-2 rounded-[4px] bg-white/15 text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 min-h-[40px] py-2.5 rounded-[4px] bg-white/15 text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <ArrowLeft size={14} />
                   <span>Prev</span>
@@ -2334,7 +2342,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleCalendlyRedirect}
-                  className="px-4 py-2 rounded-[4px] bg-white text-[#1c1917] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 min-h-[40px] py-2.5 rounded-[4px] bg-white text-[#1c1917] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <span>Book a Call</span>
                   <ArrowRight size={13} />
@@ -2347,7 +2355,7 @@ export default function App() {
                     const nextIdx = (cur + 1) % lightboxPool.length;
                     setLightboxVideo(lightboxPool[nextIdx]);
                   }}
-                  className="px-3.5 py-2 rounded-[4px] bg-white/15 text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 min-h-[40px] py-2.5 rounded-[4px] bg-white/15 text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <span>Next</span>
                   <ArrowRight size={14} />
