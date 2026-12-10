@@ -38,6 +38,7 @@ export interface ShowcaseVideoItem {
   id: string;
   vimeoId?: string;
   videoSrc?: string;
+  category: 'saas' | 'vsl' | 'reels';
   aspect: '9:16' | '16:9';
   formatLabel: string;
   tag: string;
@@ -61,7 +62,7 @@ export default function App() {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
 
   const [viewMode, setViewMode] = useState<'grid' | 'carousel'>('grid');
-  const [formatFilter, setFormatFilter] = useState<'all' | '9:16' | '16:9'>('all');
+  const [formatFilter, setFormatFilter] = useState<'all' | 'saas' | 'vsl' | 'reels'>('all');
   const [lightboxVideo, setLightboxVideo] = useState<ShowcaseVideoItem | null>(null);
 
   // Form State
@@ -162,68 +163,14 @@ export default function App() {
   };
 
   const showcaseVideos: ShowcaseVideoItem[] = [
-    {
-      id: 'reel-01',
-      vimeoId: '1229475646',
-      aspect: '9:16',
-      formatLabel: 'Short Form 9:16',
-      tag: '01 · Conversion',
-      title: 'High Energy Conversion Cuts',
-      author: 'Via Masi',
-      authorRole: 'Creator & Agency Founder',
-      company: 'VIAMASI MEDIA',
-      metric: '+210% Inbound Inbox',
-      thumbnail: '/thumbnails/1229475646.jpg',
-      avatar: '/clients/via_masi.jpg'
-    },
-    {
-      id: 'reel-03',
-      vimeoId: '1229475645',
-      aspect: '9:16',
-      formatLabel: 'Short Form 9:16',
-      tag: '02 · Hook Engine',
-      title: 'Visual Hook & Retention Architecture',
-      author: 'Online Coach & Creator',
-      authorRole: 'Fitness & Lifestyle Founder',
-      company: 'COACHING ECOSYSTEM',
-      metric: '+195% Watch Time',
-      thumbnail: '/thumbnails/1229475645.jpg',
-      avatar: '/clients/vlady.jpg'
-    },
-    {
-      id: 'reel-04',
-      vimeoId: '1229475642',
-      aspect: '9:16',
-      formatLabel: 'Short Form 9:16',
-      tag: '03 · Kinetic Pacing',
-      title: 'Dynamic Pattern Interrupt & Motion',
-      author: 'Executive Brand',
-      authorRole: 'Venture Advisor & Founder',
-      company: 'GROWTH SYSTEMS',
-      metric: '3.8x Engagement Lift',
-      thumbnail: '/thumbnails/1229475642.jpg',
-      avatar: '/clients/raul_ocana.jpg'
-    },
-    {
-      id: 'reel-02',
-      vimeoId: '1212585180',
-      aspect: '9:16',
-      formatLabel: 'Short Form 9:16',
-      tag: '04 · Pacing',
-      title: 'Motion Pacing & Dynamic Cuts',
-      author: 'Vlady',
-      authorRole: 'Digital Course Creator & Brand',
-      company: 'VLADY OFFICIAL',
-      metric: '3.2x Product Sales',
-      thumbnail: '/thumbnails/1212585180.jpg',
-      avatar: '/clients/vlady.jpg'
-    },
+    // SAAS & PRODUCT MOTION (16:9)
     {
       id: 'wide-07',
       videoSrc: '/videos/vardum-teaser.mp4',
+      category: 'saas',
       aspect: '16:9',
       formatLabel: 'SaaS Product Launch 16:9',
-      tag: '05 · SaaS Motion 16:9',
+      tag: '01 · SaaS Motion 16:9',
       title: 'SaaS Product Launch Teaser & UI Motion',
       author: 'Vardum',
       authorRole: 'Private AI Hardware & App',
@@ -235,23 +182,57 @@ export default function App() {
     {
       id: 'wide-03',
       vimeoId: '1252321656',
+      category: 'saas',
       aspect: '16:9',
-      formatLabel: 'Brand Motion 16:9',
-      tag: '05 · Brand Motion 16:9',
+      formatLabel: 'SaaS Motion 16:9',
+      tag: '02 · SaaS Motion 16:9',
       title: 'Brand Motion & Visual Hook',
       author: 'Checkmate',
-      authorRole: 'Consumer Brand',
+      authorRole: 'Restaurant Tech SaaS',
       company: 'CHECKMATE',
-      metric: '16:9 Motion Edit',
+      metric: '16:9 SaaS Motion',
       thumbnail: '/thumbnails/1252321656.jpg',
       avatar: '/thomas_portrait.jpg'
     },
     {
+      id: 'wide-05',
+      vimeoId: '1252321395',
+      category: 'saas',
+      aspect: '16:9',
+      formatLabel: 'SaaS Motion 16:9',
+      tag: '03 · SaaS UI 16:9',
+      title: 'Commercial Motion Sequence',
+      author: 'Checkmate',
+      authorRole: 'Restaurant Tech SaaS',
+      company: 'CHECKMATE',
+      metric: '16:9 Product UI Cut',
+      thumbnail: '/thumbnails/1252321395.jpg',
+      avatar: '/thomas_portrait.jpg'
+    },
+    {
+      id: 'wide-06',
+      vimeoId: '1252322083',
+      category: 'saas',
+      aspect: '16:9',
+      formatLabel: 'Product Launch 16:9',
+      tag: '04 · Product Motion 16:9',
+      title: 'Product Launch & Motion Edit',
+      author: 'Revvy',
+      authorRole: 'Product Brand',
+      company: 'REVVY',
+      metric: '16:9 Product Showcase',
+      thumbnail: '/thumbnails/1252322083.jpg',
+      avatar: '/thomas_portrait.jpg'
+    },
+
+    // VSL & YOUTUBE (16:9)
+    {
       id: 'wide-04',
       vimeoId: '1252321419',
+      category: 'vsl',
       aspect: '16:9',
       formatLabel: 'YouTube Long-Form 16:9',
-      tag: '06 · YouTube Intro 16:9',
+      tag: '05 · YouTube Intro 16:9',
       title: 'YouTube Long-Form Intro & Retention Hook',
       author: 'Long-Form Showcase',
       authorRole: 'YouTube Retention Edit',
@@ -261,39 +242,12 @@ export default function App() {
       avatar: '/thomas_portrait.jpg'
     },
     {
-      id: 'wide-05',
-      vimeoId: '1252321395',
-      aspect: '16:9',
-      formatLabel: 'Commercial Motion 16:9',
-      tag: '07 · Commercial 16:9',
-      title: 'Commercial Motion Sequence',
-      author: 'Checkmate',
-      authorRole: 'Consumer Brand',
-      company: 'CHECKMATE',
-      metric: '16:9 Commercial Cut',
-      thumbnail: '/thumbnails/1252321395.jpg',
-      avatar: '/thomas_portrait.jpg'
-    },
-    {
-      id: 'wide-06',
-      vimeoId: '1252322083',
-      aspect: '16:9',
-      formatLabel: 'Product Launch 16:9',
-      tag: '08 · Product Motion 16:9',
-      title: 'Product Launch & Motion Edit',
-      author: 'Revvy',
-      authorRole: 'Product Brand',
-      company: 'REVVY',
-      metric: '16:9 Product Showcase',
-      thumbnail: '/thumbnails/1252322083.jpg',
-      avatar: '/thomas_portrait.jpg'
-    },
-    {
       id: 'wide-01',
       vimeoId: '1234323889',
+      category: 'vsl',
       aspect: '16:9',
-      formatLabel: 'Commercial Narrative 16:9',
-      tag: '05 · Commercial 16:9',
+      formatLabel: 'VSL 16:9',
+      tag: '06 · VSL 16:9',
       title: 'Commercial Brand Narrative & Motion Systems',
       author: 'Northbound Media',
       authorRole: 'Growth Marketing Agency',
@@ -303,22 +257,9 @@ export default function App() {
       avatar: '/clients/bryce_haddock.jpg'
     },
     {
-      id: 'reel-05',
-      vimeoId: '1212585217',
-      aspect: '9:16',
-      formatLabel: 'Short Form 9:16',
-      tag: '06 · Branding',
-      title: 'Brand Identity & Aesthetics',
-      author: 'CreateMore',
-      authorRole: 'Creative Agency & Studio',
-      company: 'CREATEMORE',
-      metric: '84% 5S Retention',
-      thumbnail: '/thumbnails/1212585217.jpg',
-      avatar: '/clients/bryce_haddock.jpg'
-    },
-    {
       id: 'wide-02',
       vimeoId: '1234323845',
+      category: 'vsl',
       aspect: '16:9',
       formatLabel: 'VSL Direct Response 16:9',
       tag: '07 · High Ticket VSL',
@@ -330,12 +271,90 @@ export default function App() {
       thumbnail: '/thumbnails/1234323845.jpg',
       avatar: '/clients/eugene_fomin.jpg'
     },
+
+    // SHORT FORM REELS (9:16)
+    {
+      id: 'reel-01',
+      vimeoId: '1229475646',
+      category: 'reels',
+      aspect: '9:16',
+      formatLabel: 'Short Form 9:16',
+      tag: '08 · Conversion',
+      title: 'High Energy Conversion Cuts',
+      author: 'Via Masi',
+      authorRole: 'Creator & Agency Founder',
+      company: 'VIAMASI MEDIA',
+      metric: '+210% Inbound Inbox',
+      thumbnail: '/thumbnails/1229475646.jpg',
+      avatar: '/clients/via_masi.jpg'
+    },
+    {
+      id: 'reel-03',
+      vimeoId: '1229475645',
+      category: 'reels',
+      aspect: '9:16',
+      formatLabel: 'Short Form 9:16',
+      tag: '09 · Hook Engine',
+      title: 'Visual Hook & Retention Architecture',
+      author: 'Online Coach & Creator',
+      authorRole: 'Fitness & Lifestyle Founder',
+      company: 'COACHING ECOSYSTEM',
+      metric: '+195% Watch Time',
+      thumbnail: '/thumbnails/1229475645.jpg',
+      avatar: '/clients/vlady.jpg'
+    },
+    {
+      id: 'reel-04',
+      vimeoId: '1229475642',
+      category: 'reels',
+      aspect: '9:16',
+      formatLabel: 'Short Form 9:16',
+      tag: '10 · Kinetic Pacing',
+      title: 'Dynamic Pattern Interrupt & Motion',
+      author: 'Executive Brand',
+      authorRole: 'Venture Advisor & Founder',
+      company: 'GROWTH SYSTEMS',
+      metric: '3.8x Engagement Lift',
+      thumbnail: '/thumbnails/1229475642.jpg',
+      avatar: '/clients/raul_ocana.jpg'
+    },
+    {
+      id: 'reel-02',
+      vimeoId: '1212585180',
+      category: 'reels',
+      aspect: '9:16',
+      formatLabel: 'Short Form 9:16',
+      tag: '11 · Pacing',
+      title: 'Motion Pacing & Dynamic Cuts',
+      author: 'Vlady',
+      authorRole: 'Digital Course Creator & Brand',
+      company: 'VLADY OFFICIAL',
+      metric: '3.2x Product Sales',
+      thumbnail: '/thumbnails/1212585180.jpg',
+      avatar: '/clients/vlady.jpg'
+    },
+    {
+      id: 'reel-05',
+      vimeoId: '1212585217',
+      category: 'reels',
+      aspect: '9:16',
+      formatLabel: 'Short Form 9:16',
+      tag: '12 · Branding',
+      title: 'Brand Identity & Aesthetics',
+      author: 'CreateMore',
+      authorRole: 'Creative Agency & Studio',
+      company: 'CREATEMORE',
+      metric: '84% 5S Retention',
+      thumbnail: '/thumbnails/1212585217.jpg',
+      avatar: '/clients/bryce_haddock.jpg'
+    },
     {
       id: 'reel-06',
       vimeoId: '1212585328',
+      category: 'reels',
       aspect: '9:16',
       formatLabel: 'Short Form 9:16',
-      tag: '08 · Storytelling',
+      tag: '13 · Storytelling',
       title: 'Cinematic Visual Storytelling',
       author: 'Kaleemix',
       authorRole: 'B2B Media Agency Founder',
@@ -347,9 +366,10 @@ export default function App() {
     {
       id: 'reel-07',
       vimeoId: '1190211907',
+      category: 'reels',
       aspect: '9:16',
       formatLabel: 'Short Form 9:16',
-      tag: '09 · Retention',
+      tag: '14 · Retention',
       title: 'Hook Mechanics & SFX Architecture',
       author: 'Raul Ocana',
       authorRole: 'Commercial Producer',
@@ -361,9 +381,10 @@ export default function App() {
     {
       id: 'reel-08',
       vimeoId: '1185563238',
+      category: 'reels',
       aspect: '9:16',
       formatLabel: 'Short Form 9:16',
-      tag: '10 · Color Grade',
+      tag: '15 · Color Grade',
       title: 'Rec.709 Studio Color Calibration',
       author: 'Chali Weerakkody',
       authorRole: 'Founder, Editoz Club',
@@ -375,9 +396,10 @@ export default function App() {
     {
       id: 'reel-09',
       vimeoId: '1234323872',
+      category: 'reels',
       aspect: '9:16',
       formatLabel: 'Short Form 9:16',
-      tag: '11 · App Retention',
+      tag: '16 · App Retention',
       title: 'Visual Pacing & Viral Retention',
       author: 'The Brainrot App',
       authorRole: 'Consumer Tech App',
@@ -389,9 +411,10 @@ export default function App() {
     {
       id: 'reel-10',
       vimeoId: '1234323843',
+      category: 'reels',
       aspect: '9:16',
       formatLabel: 'Short Form 9:16',
-      tag: '12 · Direct Response',
+      tag: '17 · Direct Response',
       title: 'High Energy Direct Response Cut',
       author: 'Fitness Hibrido',
       authorRole: 'Fitness Brand & Coaching',
@@ -632,13 +655,15 @@ export default function App() {
   const filteredVideos =
     formatFilter === 'all'
       ? showcaseVideos
-      : showcaseVideos.filter((v) => v.aspect === formatFilter);
+      : showcaseVideos.filter((v) => v.category === formatFilter);
 
-  const reelsCount = showcaseVideos.filter((v) => v.aspect === '9:16').length;
-  const wideCount = showcaseVideos.filter((v) => v.aspect === '16:9').length;
+  const saasCount = showcaseVideos.filter((v) => v.category === 'saas').length;
+  const vslCount = showcaseVideos.filter((v) => v.category === 'vsl').length;
+  const reelsCount = showcaseVideos.filter((v) => v.category === 'reels').length;
   const isDefaultAllGrid = formatFilter === 'all';
-  const verticalVideos = filteredVideos.filter((v) => v.aspect === '9:16');
-  const horizontalVideos = filteredVideos.filter((v) => v.aspect === '16:9');
+  const saasVideos = filteredVideos.filter((v) => v.category === 'saas');
+  const vslVideos = filteredVideos.filter((v) => v.category === 'vsl');
+  const verticalVideos = filteredVideos.filter((v) => v.category === 'reels');
   const displayedVerticalVideos = showAllVideos ? verticalVideos : verticalVideos.slice(0, 8);
   const lightboxPool = filteredVideos.length > 0 ? filteredVideos : showcaseVideos;
   const lightboxIndex = lightboxVideo
@@ -1086,7 +1111,7 @@ export default function App() {
                   Selected works.
                 </h2>
                 <p className="text-sm sm:text-[15px] text-[#57534e] leading-relaxed">
-                  Tap any piece to watch in full screen with sound, or filter by vertical Reels and widescreen edits.
+                  Tap any piece to watch in full screen with sound, or filter by SaaS, VSL, and short-form edits.
                 </p>
               </div>
             </Reveal>
@@ -1097,13 +1122,14 @@ export default function App() {
                 {/* Format Filter Tabs */}
                 <div
                   role="tablist"
-                  aria-label="Filter projects by format"
+                  aria-label="Filter projects by category"
                   className="inline-flex flex-wrap items-center p-1 rounded-[10px] bg-[#f4f3f2] self-start"
                 >
                   {[
                     { id: 'all' as const, label: `All (${showcaseVideos.length})` },
-                    { id: '9:16' as const, label: `Short Form 9:16 (${reelsCount})` },
-                    { id: '16:9' as const, label: `YouTube & VSL 16:9 (${wideCount})` }
+                    { id: 'saas' as const, label: `SaaS (${saasCount})` },
+                    { id: 'vsl' as const, label: `VSL & YouTube (${vslCount})` },
+                    { id: 'reels' as const, label: `Short Form 9:16 (${reelsCount})` }
                   ].map((tab) => {
                     const isActive = formatFilter === tab.id;
                     return (
@@ -1254,8 +1280,116 @@ export default function App() {
                 >
                   {isDefaultAllGrid ? (
                     <>
-                      {/* 9:16 Vertical Reels Grid */}
-                      <div className="space-y-4">
+                      {/* 1. SaaS & Product Motion 16:9 (Top Featured) */}
+                      {saasVideos.length > 0 && (
+                        <div className="space-y-4">
+                          <div className="flex items-center justify-between text-left">
+                            <span className="text-xs font-medium uppercase tracking-wider text-[#57534e]">
+                              SaaS &amp; Product Motion 16:9
+                            </span>
+                            <span className="text-xs font-mono text-[#57534e]">
+                              {saasVideos.length} edits
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            {saasVideos.map((video) => (
+                              <motion.div
+                                key={video.id}
+                                whileHover={{ y: -4 }}
+                                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                                className="group text-left"
+                              >
+                                <button
+                                  type="button"
+                                  onClick={() => setLightboxVideo(video)}
+                                  aria-label={`Play ${video.title} fullscreen`}
+                                  className="relative w-full aspect-[16/9] rounded-[14px] overflow-hidden bg-[#1c1917] cursor-pointer block"
+                                >
+                                  <img
+                                    src={video.thumbnail}
+                                    alt={video.title}
+                                    loading="lazy"
+                                    className="w-full h-full object-cover brightness-[0.96] group-hover:brightness-100 group-hover:scale-[1.03] transition-all duration-500"
+                                  />
+                                  <span
+                                    aria-hidden="true"
+                                    className="absolute top-3 left-3 px-2 py-0.5 rounded-[6px] bg-black/60 backdrop-blur-xs text-white text-[10px] font-mono"
+                                  >
+                                    16:9
+                                  </span>
+                                  <span
+                                    aria-hidden="true"
+                                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/92 text-[#1c1917] flex items-center justify-center group-hover:scale-110 transition-transform duration-200"
+                                  >
+                                    <Play size={17} fill="currentColor" className="ml-0.5" />
+                                  </span>
+                                </button>
+                              </motion.div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* 2. VSL & YouTube 16:9 */}
+                      {vslVideos.length > 0 && (
+                        <div className="space-y-4 pt-6 border-t border-[#e7e5e4]">
+                          <div className="flex items-center justify-between text-left">
+                            <span className="text-xs font-medium uppercase tracking-wider text-[#57534e]">
+                              VSL &amp; YouTube 16:9
+                            </span>
+                            <span className="text-xs font-mono text-[#57534e]">
+                              {vslVideos.length} edits
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            {vslVideos.map((video) => (
+                              <motion.div
+                                key={video.id}
+                                whileHover={{ y: -4 }}
+                                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                                className="group text-left"
+                              >
+                                <button
+                                  type="button"
+                                  onClick={() => setLightboxVideo(video)}
+                                  aria-label={`Play ${video.title} fullscreen`}
+                                  className="relative w-full aspect-[16/9] rounded-[14px] overflow-hidden bg-[#1c1917] cursor-pointer block"
+                                >
+                                  <img
+                                    src={video.thumbnail}
+                                    alt={video.title}
+                                    loading="lazy"
+                                    className="w-full h-full object-cover brightness-[0.96] group-hover:brightness-100 group-hover:scale-[1.03] transition-all duration-500"
+                                  />
+                                  <span
+                                    aria-hidden="true"
+                                    className="absolute top-3 left-3 px-2 py-0.5 rounded-[6px] bg-black/60 backdrop-blur-xs text-white text-[10px] font-mono"
+                                  >
+                                    16:9
+                                  </span>
+                                  <span
+                                    aria-hidden="true"
+                                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/92 text-[#1c1917] flex items-center justify-center group-hover:scale-110 transition-transform duration-200"
+                                  >
+                                    <Play size={17} fill="currentColor" className="ml-0.5" />
+                                  </span>
+                                </button>
+                              </motion.div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* 3. Short Form 9:16 Vertical Reels Grid */}
+                      <div className="space-y-4 pt-6 border-t border-[#e7e5e4]">
+                        <div className="flex items-center justify-between text-left">
+                          <span className="text-xs font-medium uppercase tracking-wider text-[#57534e]">
+                            Short Form 9:16
+                          </span>
+                          <span className="text-xs font-mono text-[#57534e]">
+                            {verticalVideos.length} edits
+                          </span>
+                        </div>
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
                           {displayedVerticalVideos.map((video) => (
                             <motion.div
@@ -1309,62 +1443,12 @@ export default function App() {
                           </div>
                         )}
                       </div>
-
-                      {/* 16:9 Widescreen YouTube & VSL Showcase Row */}
-                      {horizontalVideos.length > 0 && (
-                        <div className="space-y-4 pt-4 border-t border-[#e7e5e4]">
-                          <div className="flex items-center justify-between text-left">
-                            <span className="text-xs font-medium uppercase tracking-wider text-[#57534e]">
-                              YouTube &amp; Widescreen 16:9
-                            </span>
-                            <span className="text-xs font-mono text-[#57534e]">
-                              {horizontalVideos.length} edits
-                            </span>
-                          </div>
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                            {horizontalVideos.map((video) => (
-                              <motion.div
-                                key={video.id}
-                                whileHover={{ y: -4 }}
-                                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                                className="group text-left"
-                              >
-                                <button
-                                  type="button"
-                                  onClick={() => setLightboxVideo(video)}
-                                  aria-label={`Play ${video.title} fullscreen`}
-                                  className="relative w-full aspect-[16/9] rounded-[14px] overflow-hidden bg-[#1c1917] cursor-pointer block"
-                                >
-                                  <img
-                                    src={video.thumbnail}
-                                    alt={video.title}
-                                    loading="lazy"
-                                    className="w-full h-full object-cover brightness-[0.96] group-hover:brightness-100 group-hover:scale-[1.03] transition-all duration-500"
-                                  />
-                                  <span
-                                    aria-hidden="true"
-                                    className="absolute top-3 left-3 px-2 py-0.5 rounded-[6px] bg-black/60 backdrop-blur-xs text-white text-[10px] font-mono"
-                                  >
-                                    16:9
-                                  </span>
-                                  <span
-                                    aria-hidden="true"
-                                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/92 text-[#1c1917] flex items-center justify-center group-hover:scale-110 transition-transform duration-200"
-                                  >
-                                    <Play size={17} fill="currentColor" className="ml-0.5" />
-                                  </span>
-                                </button>
-                              </motion.div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
                     </>
                   ) : (
-                    /* Filtered Grid (9:16 only, 16:9 only, or search results) */
+                    /* Filtered Grid (SaaS, VSL & YouTube, or Short Form 9:16) */
                     <div
                       className={`grid gap-4 sm:gap-5 items-start ${
-                        formatFilter === '16:9'
+                        formatFilter === 'saas' || formatFilter === 'vsl'
                           ? 'grid-cols-1 md:grid-cols-2'
                           : 'grid-cols-2 md:grid-cols-4'
                       }`}
