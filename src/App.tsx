@@ -36,7 +36,8 @@ const XLogo = ({ size = 12 }: { size?: number }) => (
 
 export interface ShowcaseVideoItem {
   id: string;
-  vimeoId: string;
+  vimeoId?: string;
+  videoSrc?: string;
   aspect: '9:16' | '16:9';
   formatLabel: string;
   tag: string;
@@ -218,6 +219,20 @@ export default function App() {
       avatar: '/clients/vlady.jpg'
     },
     {
+      id: 'wide-07',
+      videoSrc: '/videos/vardum-teaser.mp4',
+      aspect: '16:9',
+      formatLabel: 'SaaS Product Launch 16:9',
+      tag: '05 · SaaS Motion 16:9',
+      title: 'SaaS Product Launch Teaser & UI Motion',
+      author: 'Vardum',
+      authorRole: 'Private AI Hardware & App',
+      company: 'VARDUM',
+      metric: '16:9 Product Launch',
+      thumbnail: '/thumbnails/vardum-teaser.jpg',
+      avatar: '/thomas_portrait.jpg'
+    },
+    {
       id: 'wide-03',
       vimeoId: '1252321656',
       aspect: '16:9',
@@ -397,7 +412,8 @@ export default function App() {
     allHorizontal[2],
     allVertical[6],
     allHorizontal[4],
-    allVertical[8]
+    allVertical[8],
+    allHorizontal[6]
   ].filter(Boolean);
 
   const row2List = [
@@ -2298,14 +2314,26 @@ export default function App() {
                     : 'h-[min(64vh,580px)] aspect-[9/16]'
                 }`}
               >
-                <iframe
-                  key={lightboxVideo.vimeoId}
-                  src={`https://player.vimeo.com/video/${lightboxVideo.vimeoId}?autoplay=1&badge=0&autopause=0&player_id=0&app_id=58479`}
-                  className="w-full h-full object-cover"
-                  allow="autoplay; fullscreen; picture-in-picture"
-                  allowFullScreen
-                  title={lightboxVideo.title}
-                />
+                {lightboxVideo.videoSrc ? (
+                  <video
+                    key={lightboxVideo.videoSrc}
+                    src={lightboxVideo.videoSrc}
+                    poster={lightboxVideo.thumbnail}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="w-full h-full object-contain bg-black"
+                  />
+                ) : (
+                  <iframe
+                    key={lightboxVideo.vimeoId}
+                    src={`https://player.vimeo.com/video/${lightboxVideo.vimeoId}?autoplay=1&badge=0&autopause=0&player_id=0&app_id=58479`}
+                    className="w-full h-full object-cover"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                    title={lightboxVideo.title}
+                  />
+                )}
               </motion.div>
 
               <button
