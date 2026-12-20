@@ -274,6 +274,36 @@ export default function App() {
 
     // SHORT FORM REELS (9:16)
     {
+      id: 'reel-09',
+      vimeoId: '1234323872',
+      category: 'reels',
+      aspect: '9:16',
+      formatLabel: 'Short Form 9:16',
+      tag: '16 · App Retention',
+      title: 'Visual Pacing & Viral Retention',
+      author: 'The Brainrot App',
+      authorRole: 'Consumer Tech App',
+      company: 'THE BRAINROT APP',
+      metric: '+1.2M Organic App Views',
+      thumbnail: '/thumbnails/1234323872.jpg',
+      avatar: '/clients/yoni_smolyar.jpg'
+    },
+    {
+      id: 'reel-10',
+      vimeoId: '1234323843',
+      category: 'reels',
+      aspect: '9:16',
+      formatLabel: 'Short Form 9:16',
+      tag: '17 · Direct Response',
+      title: 'High Energy Direct Response Cut',
+      author: 'Fitness Hibrido',
+      authorRole: 'Fitness Brand & Coaching',
+      company: 'FITNESS HIBRIDO',
+      metric: '1.4M Organic Reach',
+      thumbnail: '/thumbnails/1234323843.jpg',
+      avatar: '/clients/raul_ocana.jpg'
+    },
+    {
       id: 'reel-01',
       vimeoId: '1229475646',
       category: 'reels',
@@ -392,36 +422,6 @@ export default function App() {
       metric: '2.4x Brand Authority',
       thumbnail: '/thumbnails/1185563238.jpg',
       avatar: '/clients/chali_weerakkody.jpg'
-    },
-    {
-      id: 'reel-09',
-      vimeoId: '1234323872',
-      category: 'reels',
-      aspect: '9:16',
-      formatLabel: 'Short Form 9:16',
-      tag: '16 · App Retention',
-      title: 'Visual Pacing & Viral Retention',
-      author: 'The Brainrot App',
-      authorRole: 'Consumer Tech App',
-      company: 'THE BRAINROT APP',
-      metric: '+1.2M Organic App Views',
-      thumbnail: '/thumbnails/1234323872.jpg',
-      avatar: '/clients/yoni_smolyar.jpg'
-    },
-    {
-      id: 'reel-10',
-      vimeoId: '1234323843',
-      category: 'reels',
-      aspect: '9:16',
-      formatLabel: 'Short Form 9:16',
-      tag: '17 · Direct Response',
-      title: 'High Energy Direct Response Cut',
-      author: 'Fitness Hibrido',
-      authorRole: 'Fitness Brand & Coaching',
-      company: 'FITNESS HIBRIDO',
-      metric: '1.4M Organic Reach',
-      thumbnail: '/thumbnails/1234323843.jpg',
-      avatar: '/clients/raul_ocana.jpg'
     }
   ];
 
