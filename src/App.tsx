@@ -23,9 +23,7 @@ import {
   LayoutGrid,
   X,
   Menu,
-  AlertCircle,
-  Clock,
-  ShieldCheck
+  AlertCircle
 } from 'lucide-react';
 
 const XLogo = ({ size = 12 }: { size?: number }) => (
@@ -772,36 +770,6 @@ export default function App() {
     }
   ];
 
-  const monthlyDeliverables = [
-    {
-      qty: '4x',
-      unit: 'per month',
-      title: 'Master YouTube Episodes',
-      badge: null as string | null,
-      summary:
-        '10-20 min narrative cuts engineered to hold viewers past the critical 3-minute drop-off.',
-      specs: ['Zero dead air', 'Curated B-roll', '4K Rec.709 + Audio Mix']
-    },
-    {
-      qty: '12x',
-      unit: 'per month',
-      title: 'Vertical Short-Form Reels',
-      badge: null as string | null,
-      summary:
-        'Extracted from your weekly recording into native 9:16 assets for Reels, TikTok, and Shorts.',
-      specs: ['3x weekly output', 'Custom AE Motion', 'Layered SFX']
-    },
-    {
-      qty: '4x',
-      unit: 'per month',
-      title: 'High-CTR Custom Thumbnails',
-      badge: null as string | null,
-      summary:
-        'Mobile-tested packaging paired with pre-shoot hook feedback for click-to-watch continuity.',
-      specs: ['2 concepts per episode', 'Mobile legibility check', 'A/B angle testing']
-    }
-  ];
-
   return (
     <div className="min-h-screen bg-[#f3f3f1] text-[#141414] relative">
       <ScrollProgressBar />
@@ -839,9 +807,6 @@ export default function App() {
             </a>
             <a href="#process" className="hover:text-white transition-colors whitespace-nowrap">
               Process
-            </a>
-            <a href="#pricing" className="hover:text-white transition-colors whitespace-nowrap">
-              Deliverables
             </a>
             <a href="#results" className="hover:text-white transition-colors whitespace-nowrap">
               Reviews
@@ -906,13 +871,6 @@ export default function App() {
                 className="py-2.5 px-3.5 rounded-[14px] hover:bg-white/10 transition-colors"
               >
                 Process
-              </a>
-              <a
-                href="#pricing"
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-2.5 px-3.5 rounded-[14px] hover:bg-white/10 transition-colors"
-              >
-                Deliverables
               </a>
               <a
                 href="#results"
@@ -1711,144 +1669,6 @@ export default function App() {
                 </div>
               </Reveal>
             </div>
-          </div>
-        </section>
-
-        {/* ========================================================================= */}
-        {/* BAND 5: MONTHLY DELIVERABLES (#pricing)                                   */}
-        {/* ========================================================================= */}
-        <section id="pricing" className="py-16 sm:py-24 scroll-mt-20">
-          <span id="services" className="sr-only">
-            Deliverables &amp; Content Engine
-          </span>
-
-          <div className="max-w-[1040px] mx-auto px-4 sm:px-6 space-y-8">
-            <Reveal>
-              <div className="space-y-1.5 text-left">
-                <h2 className="text-[32px] sm:text-[42px] font-medium tracking-[-0.03em] text-[#141414] leading-[1.1]">
-                  What you get every month.
-                </h2>
-                <p className="text-sm sm:text-[15px] text-[#6b6b6b]">
-                  Everything included in the 30-Day Content Engine retainer.
-                </p>
-              </div>
-            </Reveal>
-
-            <Reveal delay={100}>
-              <div className="rounded-[28px] bg-white shadow-[var(--shadow-card)] overflow-hidden text-left">
-                <div className="divide-y divide-[#efefed]">
-                  {monthlyDeliverables.map((item) => (
-                    <div
-                      key={item.title}
-                      className="p-6 sm:p-8 hover:bg-[#fafaf8] transition-colors grid grid-cols-1 md:grid-cols-[120px_1fr_auto] items-start md:items-center gap-4 md:gap-6"
-                    >
-                      <div className="flex md:flex-col items-baseline md:items-start gap-2 md:gap-1">
-                        <span className="text-2xl sm:text-[32px] font-semibold tracking-[-0.02em] text-[#141414] leading-none">
-                          {item.qty}
-                        </span>
-                        <span className="text-[11px] font-medium uppercase tracking-wider text-[#6b6b6b]">
-                          {item.unit}
-                        </span>
-                      </div>
-
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-base sm:text-lg font-medium text-[#141414] tracking-tight">
-                            {item.title}
-                          </h3>
-                          {item.badge && (
-                            <span className="px-2.5 py-0.5 rounded-full bg-[#efefed] text-[#141414] text-[10px] font-medium uppercase tracking-wider">
-                              {item.badge}
-                            </span>
-                          )}
-                        </div>
-                        <p className="text-xs sm:text-sm text-[#6b6b6b] leading-relaxed mt-1">
-                          {item.summary}
-                        </p>
-                      </div>
-
-                      <div className="flex flex-wrap md:justify-end gap-1.5 max-w-full md:max-w-[300px]">
-                        {item.specs.map((spec) => (
-                          <span
-                            key={spec}
-                            className="px-3 py-1 rounded-full bg-[#efefed] text-[11px] font-medium text-[#141414] whitespace-nowrap"
-                          >
-                            {spec}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Operational Guarantee Strip */}
-                <div className="bg-[#fafaf8] border-t border-[#efefed] px-6 sm:px-8 py-5">
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 text-left">
-                    <div className="flex items-start gap-2.5">
-                      <Clock size={15} className="text-[#141414] shrink-0 mt-0.5" />
-                      <div>
-                        <div className="text-xs font-medium text-[#141414]">
-                          48-Hour First Draft
-                        </div>
-                        <div className="text-xs text-[#6b6b6b]">
-                          Late first draft? That video is free
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-2.5">
-                      <CheckCircle2 size={15} className="text-[#141414] shrink-0 mt-0.5" />
-                      <div>
-                        <div className="text-xs font-medium text-[#141414]">
-                          Pre-Shoot Hook Audit
-                        </div>
-                        <div className="text-xs text-[#6b6b6b]">
-                          First 30s reviewed before filming
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-2.5">
-                      <ShieldCheck size={15} className="text-[#141414] shrink-0 mt-0.5" />
-                      <div>
-                        <div className="text-xs font-medium text-[#141414]">
-                          Unlimited Revisions
-                        </div>
-                        <div className="text-xs text-[#6b6b6b]">
-                          Frame-accurate Frame.io review
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Retainer Footer Action */}
-                <div className="bg-white border-t border-[#efefed] px-6 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <div className="text-center sm:text-left space-y-1">
-                    <div className="flex flex-wrap items-baseline justify-center sm:justify-start gap-2.5">
-                      <span className="text-2xl sm:text-3xl font-semibold text-[#141414] tracking-[-0.02em]">
-                        $2,500
-                        <span className="text-xs sm:text-sm font-normal text-[#6b6b6b] ml-0.5">/month</span>
-                      </span>
-                      <span className="text-xs sm:text-sm text-[#8a8a86] line-through">
-                        $4,500/mo standalone
-                      </span>
-                    </div>
-                    <p className="text-xs sm:text-sm text-[#6b6b6b]">
-                      The 30-Day Content Engine · $156 per finished video · Month-to-month, cancel anytime.
-                    </p>
-                  </div>
-                  <a
-                    href="/offer"
-                    onClick={handleOfferRedirect}
-                    className="w-full sm:w-auto shrink-0 px-6 py-3.5 rounded-full bg-[#141414] hover:bg-[#262626] active:scale-[0.99] text-white text-xs sm:text-sm font-medium shadow-[var(--shadow-cta)] transition-all inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap group"
-                  >
-                    <span>See Full Breakdown</span>
-                    <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
-                  </a>
-                </div>
-              </div>
-            </Reveal>
           </div>
         </section>
 
