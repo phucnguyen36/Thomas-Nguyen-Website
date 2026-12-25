@@ -48,10 +48,10 @@ export default function BookingCalendar({ className = '' }: BookingCalendarProps
 
   return (
     <div
-      className={`w-full max-w-4xl mx-auto bg-white border border-[#e7e5e4] rounded-[16px] overflow-hidden ${className}`}
+      className={`w-full max-w-4xl mx-auto bg-white rounded-[28px] shadow-[0_2px_16px_rgba(20,20,20,0.03)] overflow-hidden ${className}`}
     >
       {/* 1. Host & Call Details Header */}
-      <div className="p-4 sm:p-5 border-b border-[#e7e5e4] bg-[#fafaf9] flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-4 sm:p-5 border-b border-[#efefed] bg-[#fafaf8] flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <div className="relative shrink-0">
             <img
@@ -60,40 +60,40 @@ export default function BookingCalendar({ className = '' }: BookingCalendarProps
               className="w-11 h-11 rounded-full object-cover grayscale contrast-110"
             />
             <span
-              className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-600 ring-2 ring-[#fafaf9]"
+              className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#22c55e] ring-2 ring-[#fafaf8]"
               title="Available for onboarding"
             />
           </div>
           <div className="space-y-0.5 text-left">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-              <span className="text-sm sm:text-base font-medium text-[#1c1917] tracking-tight">
+              <span className="text-sm sm:text-base font-medium text-[#141414] tracking-tight">
                 Thomas Nguyen
               </span>
-              <span className="text-xs text-[#57534e]">· Lead Editor &amp; Creative Director</span>
+              <span className="text-xs text-[#6b6b6b]">· Lead Editor &amp; Creative Director</span>
             </div>
-            <p className="text-xs text-[#57534e]">
+            <p className="text-xs text-[#6b6b6b]">
               30-Minute Channel Strategy Call · 1-on-1 via Google Meet
             </p>
           </div>
         </div>
 
         {/* Quick Meta Indicators */}
-        <div className="flex flex-wrap items-center gap-2 text-xs text-[#57534e]">
-          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[6px] bg-[#f4f3f2] text-[#1c1917] font-medium">
-            <Clock size={12} className="text-[#57534e]" />
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#6b6b6b]">
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#efefed] text-[#141414] font-medium">
+            <Clock size={12} className="text-[#6b6b6b]" />
             <span>30 Mins</span>
           </div>
-          <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[6px] bg-[#f4f3f2] text-[#1c1917] font-medium">
-            <Video size={12} className="text-[#57534e]" />
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#efefed] text-[#141414] font-medium">
+            <Video size={12} className="text-[#6b6b6b]" />
             <span>Google Meet</span>
           </div>
           <button
             onClick={openCalendlyPopup}
             type="button"
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[8px] bg-[#f4f3f2] hover:bg-[#e7e5e4] active:scale-[0.98] text-[#1c1917] font-medium transition-all cursor-pointer text-xs"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#efefed] hover:bg-[#e5e5e2] active:scale-[0.98] text-[#141414] font-medium transition-all cursor-pointer text-xs"
             title="Expand into full-screen modal"
           >
-            <Maximize2 size={11} className="text-[#57534e]" />
+            <Maximize2 size={11} className="text-[#6b6b6b]" />
             <span>Popup</span>
           </button>
         </div>
@@ -103,12 +103,12 @@ export default function BookingCalendar({ className = '' }: BookingCalendarProps
       <div className="relative bg-white min-h-[660px] sm:min-h-[700px] w-full">
         {isLoading && (
           <div
-            className="absolute inset-0 bg-[#fafaf9] z-10 flex flex-col items-center justify-center gap-3 text-[#1c1917]"
+            className="absolute inset-0 bg-[#fafaf8] z-10 flex flex-col items-center justify-center gap-3 text-[#141414]"
             role="status"
             aria-live="polite"
           >
-            <div className="w-7 h-7 border-2 border-[#e7e5e4] border-t-[#1c1917] rounded-full animate-spin" />
-            <span className="text-xs font-medium text-[#57534e]">
+            <div className="w-7 h-7 border-2 border-[#e6e5e2] border-t-[#141414] rounded-full animate-spin" />
+            <span className="text-xs font-medium text-[#6b6b6b]">
               Connecting to live calendar availability...
             </span>
           </div>
@@ -122,19 +122,19 @@ export default function BookingCalendar({ className = '' }: BookingCalendarProps
       </div>
 
       {/* 3. Footer Trust & Direct Link Bar */}
-      <div className="px-5 py-3.5 bg-[#fafaf9] border-t border-[#e7e5e4] flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-[#57534e]">
+      <div className="px-5 py-3.5 bg-[#fafaf8] border-t border-[#efefed] flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs text-[#6b6b6b]">
         <div className="flex items-center gap-2">
-          <ShieldCheck size={14} className="text-[#1c1917] shrink-0" />
+          <ShieldCheck size={14} className="text-[#141414] shrink-0" />
           <span>100% Free Consultation · Real-time Calendar Sync · Instant Google Meet invite</span>
         </div>
         <a
           href={directCalendlyLink}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-[#1c1917] hover:underline transition-colors font-medium shrink-0"
+          className="inline-flex items-center gap-1 text-[#141414] hover:underline transition-colors font-medium shrink-0"
         >
           <span>Open in Calendly Tab</span>
-          <ArrowUpRight size={13} className="text-[#57534e]" />
+          <ArrowUpRight size={13} className="text-[#6b6b6b]" />
         </a>
       </div>
     </div>
